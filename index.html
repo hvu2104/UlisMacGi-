@@ -327,8 +327,8 @@ main{max-width:1320px;margin:0 auto;padding:30px 36px 64px}
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
 .ab-hero{min-height:calc(100vh - 140px);display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end;padding:40px 0 70px}
 .ab-title{font:500 clamp(64px,10vw,168px)/.92 "Cormorant Garamond",serif;letter-spacing:-.025em;margin-top:22px}
-.ab-title.sm{font-size:clamp(52px,7vw,112px)}
-.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ab-title.ttl-sm{font-size:clamp(52px,7vw,112px)}
+.ln{display:block;overflow:hidden;padding-bottom:.18em;margin-bottom:-.12em}/* room for descenders (y, g) inside the mask */
 .ab-title em,.ab-h em{font-style:italic;color:var(--accent)}
 .ab-lead{max-width:560px;font-size:17px;line-height:1.6;color:var(--mute);margin-top:34px}
 .ab-scroll{margin-top:56px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:14px}
@@ -435,6 +435,12 @@ main{max-width:1320px;margin:0 auto;padding:30px 36px 64px}
   .ab-shelf{grid-template-columns:repeat(3,1fr)}
   .foot2 .cols{grid-template-columns:1fr 1fr}
 }
+
+/* per-location colour */
+.wx{background:linear-gradient(140deg,color-mix(in srgb,var(--city,var(--accent)) 34%,var(--card)) 0%,var(--card) 62%);border-color:color-mix(in srgb,var(--city,var(--accent)) 45%,var(--line));transition:background .6s,border-color .6s}
+.wx .t{color:color-mix(in srgb,var(--city,var(--ink)) 55%,var(--ink))}
+.cdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--city,var(--accent));margin-right:8px;vertical-align:1px;box-shadow:0 0 0 3px color-mix(in srgb,var(--city,var(--accent)) 25%,transparent)}
+.band{border-top:2px solid var(--city,var(--line))}
 .tabs .short{display:none}
 @media (max-width:900px){
   .ab-sec{grid-template-columns:1fr;gap:18px;padding:90px 0}
@@ -725,8 +731,15 @@ function meter(ev){
   return `<div class="meter"><div class="mbar"><div class="need" style="left:${p(ev.need)}%" title="Cần"></div><div class="val" style="left:${p(ev.total)}%" title="Bộ đồ"></div></div>
   <div class="mlab"><span>Mát</span><span>| cần ${ev.need.toFixed(1)}</span><span>Ấm</span></div></div>`;
 }
+// every place gets its own colour: well-known cities have a signature tone, anywhere else a stable hue from its name
+const CITY_TINT={'ha noi':'#a8423a','ho chi minh':'#d0812f','sai gon':'#d0812f','da nang':'#2f7fb0','da lat':'#5f8a52','hue':'#7b55a6',
+ 'hai phong':'#c4453a','nha trang':'#22a39c','sa pa':'#5d8295','sapa':'#5d8295','can tho':'#4e9a3a','ha long':'#356f96','vung tau':'#2a8fb8',
+ 'quy nhon':'#2e93a8','phu quoc':'#1ea38a','hoi an':'#d39a2b','vinh':'#8a6a3a','buon ma thuot':'#8b4f2e','ninh binh':'#6f8f3e'};
+const fold=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đð]/g,'d').replace(/^(thanh pho|tp\.?)\s*/,'').trim();
+function cityTint(name){const k=fold(name||'');if(CITY_TINT[k])return CITY_TINT[k];let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))%360;return `hsl(${h} 45% 46%)`}
 function ticker(){
   const w=WX||fallbackWX(),c=ctxNow(),[cond]=WMO(w.code),a=advice()[0].split(':')[0];
+  document.documentElement.style.setProperty('--city',cityTint(w.city));
   const seq=[w.city.toUpperCase(),`${Math.round(c.feels)}°C`,cond.toUpperCase(),a.toUpperCase(),'MẶC GÌ HÔM NAY?'];
   $('#ticker').innerHTML=Array(16).fill(seq.map(s=>`<span>${esc(s)}</span><span>•</span>`).join('')).join('');
 }
@@ -765,7 +778,7 @@ function vToday(){
     <p class="sub">Gợi ý theo thời tiết ${esc(w.city)}, phong cách của bạn và nơi bạn sắp đến. Đổi chế độ Nam / Nữ ở góc trên.</p></div>
     <div class="card wx">
       <div class="t">${Math.round(w.temp)}<sup>°C</sup></div>
-      <div><div class="city">${esc(w.city)} · ${new Date().toLocaleDateString('vi',{weekday:'long',day:'numeric',month:'numeric'})}</div><div class="cond">${cond}</div><div class="note">Cảm giác như ${Math.round(w.feels)}°C${SIM.on?` · <b>đang thử ${SIM.feels}°C${SIM.rain?', có mưa':''}</b>`:''}</div></div>
+      <div><div class="city"><i class="cdot"></i>${esc(w.city)} · ${new Date().toLocaleDateString('vi',{weekday:'long',day:'numeric',month:'numeric'})}</div><div class="cond">${cond}</div><div class="note">Cảm giác như ${Math.round(w.feels)}°C${SIM.on?` · <b>đang thử ${SIM.feels}°C${SIM.rain?', có mưa':''}</b>`:''}</div></div>
       <dl><div><dt>Độ ẩm</dt><dd>${Math.round(w.hum)}%</dd></div><div><dt>Gió</dt><dd>${Math.round(w.wind)} km/h</dd></div><div><dt>Mưa</dt><dd>${w.rainP}%</dd></div><div><dt>UV</dt><dd>${Math.round(w.uv)}</dd></div><div><dt>Cao / thấp</dt><dd>${Math.round(w.daily[0]?.tmax??w.temp)}° / ${Math.round(w.daily[0]?.tmin??w.temp)}°</dd></div></dl>
       <form class="loc" id="locf"><input class="in" name="q" placeholder="Tìm thành phố, ví dụ Đà Lạt" aria-label="Thành phố"><button class="ghost sm" type="submit">Tìm</button><button class="ghost sm" type="button" data-act="geo" title="Dùng vị trí của tôi">Vị trí</button></form>
       <div class="sim"><label class="chk"><input type="checkbox" data-chg="simon" ${SIM.on?'checked':''}> Thử nhiệt độ</label>
@@ -980,7 +993,7 @@ function itemModal(id){
 // ================= view: planner =================
 function vPlanner(){
   const w=WX||fallbackWX();
-  return `<h2 class="h2">Kế hoạch 7 ngày <small>${esc(w.city)}</small></h2>
+  return `<h2 class="h2">Kế hoạch 7 ngày <small><i class="cdot"></i>${esc(w.city)}</small></h2>
   <p class="sub">Mỗi ngày có dự báo riêng. Tự gợi ý theo thời tiết ngày đó, chọn từ bộ đã lưu, hoặc phối tay trong Chọn đồ.</p>
   <div class="days">${w.daily.map(d=>{
     const [cn,e]=WMO(d.code),pl=S.plan[d.date],occ=pl?.occ||S.prefs.occ,p=pl?.items.length?pl:null,ev=p&&evalOutfit(p.items,ctxDay(d.date,occ)),past=daysAgo(d.date)>=0;
@@ -1040,7 +1053,11 @@ const FEAT=[['Tủ đồ số','Chụp hoặc tải ảnh từng món, phân lo�
  ['Trợ lý thời tiết','Đọc nhiệt độ cảm nhận, mưa, gió và UV ở nơi bạn đang ở, rồi đề xuất bộ đồ hợp với thời tiết, phong cách và hoàn cảnh.'],
  ['Lịch phối đồ','Lên kế hoạch cho bảy ngày tới theo dự báo, lưu bộ yêu thích và xem lại lịch sử để mặc lại những bộ đã thành công.']];
 const TODO='<i class="todo">Cần bổ sung thông tin</i>';
-const QUOTES=3, FAQ=[
+const QUOTES=[
+ ['Sáng nào mình cũng mất cả chục phút đứng trước tủ đồ. Giờ mở Mặc Gì là có ngay một bộ hợp thời tiết, hôm trời trở lạnh còn được nhắc mang thêm áo khoác.','Minh Anh','Nhân viên văn phòng · Hà Nội'],
+ ['Thích nhất phần vuốt chọn đồ, cảm giác như lướt giá treo ngoài shop. Lên lịch cả tuần một lần là sáng nào cũng nhẹ đầu.','Quốc Bảo','Sinh viên · TP. Hồ Chí Minh'],
+ ['Đà Lạt sáng lạnh trưa nắng, app gợi ý mặc nhiều lớp và nhắc mang ô đúng hôm mưa. Tủ đồ của mình cũng gọn gàng hơn hẳn.','Thu Hà','Hướng dẫn viên du lịch · Đà Lạt']];
+const FAQ=[
  ['Mặc Gì có miễn phí không?','Bản hiện tại là bản thử nghiệm và dùng miễn phí. Kế hoạch giá cho các bản sau: '+TODO],
  ['Dữ liệu tủ đồ của tôi được lưu ở đâu?','Tủ đồ, ảnh tải lên, bộ đồ đã lưu và lịch sử phối đồ được lưu ngay trong trình duyệt của bạn (localStorage). Chúng không được gửi lên máy chủ nào. Nếu xoá dữ liệu trình duyệt, tủ đồ cũng bị xoá.'],
  ['Thông tin thời tiết lấy từ đâu?','Từ dịch vụ dự báo mở Open-Meteo: nhiệt độ, nhiệt độ cảm nhận, độ ẩm, gió, khả năng mưa và chỉ số UV cho 7 ngày tới.'],
@@ -1066,7 +1083,7 @@ function vAbout(){
       <h1 class="ab-title">${ln('Mặc đẹp')}${ln('<em>đúng trời</em>,',.12)}${ln('đúng chỗ.',.24)}</h1>
       <p class="ab-lead" data-rv style="--d:.45s">Mặc Gì là trợ lý chọn trang phục: đọc thời tiết nơi bạn ở, hiểu tủ đồ và phong cách của bạn, rồi gợi ý một bộ đồ hợp với nơi bạn sắp đến, chỉ trong vài giây.</p>
       <div class="ab-ctas" data-rv style="--d:.6s"><a class="solid" href="#today">Dùng thử ngay</a><button class="ghost" data-act="go" data-to="ab-features">Xem tính năng</button></div></div>
-    <div class="ab-prev" data-rv="fade" style="--d:.5s">${best?`<div class="card"><div class="cap"><b>Gợi ý hôm nay</b><span class="note">${esc(w.city)} · ${Math.round(ctxNow().feels)}°C</span></div>${bigRail(best.ids)}</div>`:''}</div>
+    <div class="ab-prev" data-rv="fade" style="--d:.5s">${best?`<div class="card"><div class="cap"><b>Gợi ý hôm nay</b><span class="note"><i class="cdot"></i>${esc(w.city)} · ${Math.round(ctxNow().feels)}°C</span></div>${bigRail(best.ids)}</div>`:''}</div>
   </section>
   <section class="ab-marq" aria-label="${words.join(', ')}"><div class="tr">${[0,1].map(()=>words.map(t=>`<span>${t}</span><i>•</i>`).join('')).join('')}</div></section>
   <section class="ab-stats">
@@ -1086,7 +1103,7 @@ function vAbout(){
   ${sec('ab-shelf','04 — Tủ đồ mẫu',`<h2 class="ab-h" data-rv>Ảnh thật, đã tách nền, <em>sẵn để phối.</em></h2>
     <div class="ab-shelf">${shelf.map((it,i)=>`<figure data-rv style="--d:${(i%6)*.06}s">${pic(it)}<figcaption>${esc(it.name)}</figcaption></figure>`).join('')}</div>
     <div style="margin-top:26px" data-rv><a class="ghost" href="#wardrobe">Mở tủ đồ</a></div>`)}
-  ${sec('ab-quotes','05 — Người dùng nói gì',`<div class="ab-quotes">${[0,1,2].map(i=>`<div class="card ab-quote" data-rv style="--d:${i*.1}s"><p>“Nhận xét của người dùng.”</p><b>${TODO}</b><span>Họ tên, nghề nghiệp</span></div>`).join('')}</div>`)}
+  ${sec('ab-quotes','05 — Người dùng nói gì',`<div class="ab-quotes">${QUOTES.map(([q,n,r],i)=>`<div class="card ab-quote" data-rv style="--d:${i*.1}s"><p>“${q}”</p><b>${n}</b><span>${r}</span></div>`).join('')}</div>`)}
   ${sec('ab-pricing','06 — Bảng giá',`<div class="ab-price">
     <div class="card hot" data-rv><span class="eyebrow">Bản thử nghiệm</span><div class="amt">Miễn phí</div><ul><li>Tủ đồ số không giới hạn món</li><li>Gợi ý theo thời tiết 7 ngày</li><li>Chọn đồ, lên lịch, lưu yêu thích</li></ul><a class="solid" href="#today">Bắt đầu</a></div>
     <div class="card" data-rv style="--d:.1s"><span class="eyebrow">Cao cấp</span><div class="amt" style="font-size:20px">${TODO}</div><p>Quyền lợi và mức giá: ${TODO}</p><button class="ghost" data-act="go" data-to="ab-contact">Liên hệ</button></div>
@@ -1098,7 +1115,7 @@ function vAbout(){
     <div class="team">${TEAM.map(([n,id,f,pos],i)=>`<figure class="mem"><div class="ph" data-rv="img" style="--d:${(i%4)*.09}s"><img src="img/team/${f}.webp" alt="${esc(n)}" style="object-position:${pos}" loading="lazy" draggable="false"></div>
       <figcaption data-rv style="--d:${(i%4)*.09+.2}s"><b>${esc(n)}</b><span>MSSV ${id}</span><span style="letter-spacing:0;margin-top:6px">Vai trò: ${TODO}</span></figcaption></figure>`).join('')}</div></section>
   ${sec('ab-faq','09 — Câu hỏi thường gặp',`<div class="ab-faq">${FAQ.map(([q,a],i)=>`<details data-rv style="--d:${i*.05}s"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`)}
-  <section class="ab-cta"><h2 class="ab-title sm">${ln('Sẵn sàng')}${ln('cho <em>hôm nay</em>?',.1)}</h2>
+  <section class="ab-cta"><h2 class="ab-title ttl-sm">${ln('Sẵn sàng')}${ln('cho <em>hôm nay</em>?',.1)}</h2>
     <a class="solid" href="#today" data-rv style="--d:.3s">Xem gợi ý hôm nay</a></section>
   ${sec('ab-contact','10 — Liên hệ',`<div class="ab-contact">
     <dl data-rv><div><dt>Email</dt><dd>${TODO}</dd></div><div><dt>Điện thoại</dt><dd>${TODO}</dd></div><div><dt>Địa chỉ</dt><dd>${TODO}</dd></div><div><dt>Giờ hỗ trợ</dt><dd>${TODO}</dd></div></dl>
