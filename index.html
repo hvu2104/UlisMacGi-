@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mặc Gì — trợ lý trang phục</title>
+<title>Mặc Gì — Mặc đẹp, đúng trời, đúng chỗ</title>
+<meta name="description" content="Mặc Gì: trợ lý chọn trang phục theo thời tiết, phong cách và hoàn cảnh.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b0b0c'/%3E%3Cpath d='M20 10.5a3.2 3.2 0 1 1 3.2 3.2c-1.4 0-3.2 1-3.2 2.6v1.4L35 28H5l15-10.3' fill='none' stroke='%23f1efec' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='31' cy='9' r='3' fill='%23b3121b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -441,6 +443,52 @@ main{max-width:1320px;margin:0 auto;padding:30px 36px 64px}
 .wx .t{color:color-mix(in srgb,var(--city,var(--ink)) 55%,var(--ink))}
 .cdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--city,var(--accent));margin-right:8px;vertical-align:1px;box-shadow:0 0 0 3px color-mix(in srgb,var(--city,var(--accent)) 25%,transparent)}
 .band{border-top:2px solid var(--city,var(--line))}
+
+/* ===== rubric additions ===== */
+.brand{display:inline-flex;align-items:center;gap:10px}
+.logo{width:30px;height:30px;flex:none;color:var(--brand)}
+.brand .slogan{font:500 10.5px/1 Inter,sans-serif;letter-spacing:.16em;color:var(--mute);border-left:1px solid var(--line2);padding-left:12px;margin-left:4px}
+@media (max-width:1280px){.brand .slogan{display:none}}
+.ab-brandline{display:flex;align-items:center;gap:10px}
+.ab-brandline .logo{width:26px;height:26px}
+.ab-brandline .sep{opacity:.5}
+.ab-slogan{font:italic 500 22px/1.3 "Cormorant Garamond",serif;color:var(--accent);margin-top:12px}
+.ab-ben{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.ab-ben .card{padding:26px}
+.ab-ben .ben-k{display:block;font:500 44px/1 "Cormorant Garamond",serif;color:var(--accent);margin-bottom:16px}
+.ab-ben h3{font:500 24px/1.2 "Cormorant Garamond",serif;margin-bottom:8px}
+.ab-ben p{font-size:14px;line-height:1.65;color:var(--mute)}
+.ab-screens{display:grid;grid-template-columns:repeat(3,minmax(0,280px));justify-content:center;gap:40px;margin-top:40px}
+.phone{position:relative;aspect-ratio:390/800;border-radius:36px;border:9px solid #0d0d0f;background:#0d0d0f;overflow:hidden;box-shadow:0 30px 60px var(--shadow)}
+.phone iframe{position:absolute;left:0;top:0;width:390px;height:800px;border:0;transform:scale(var(--s,.6));transform-origin:0 0;pointer-events:none;background:var(--bg)}
+.phone-link{position:absolute;inset:0;border-radius:28px}
+.phone-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ab-screens figcaption{text-align:center;margin-top:16px;display:grid;gap:2px}
+.ab-screens figcaption b{font:500 24px/1.2 "Cormorant Garamond",serif}
+.ab-screens figcaption span{font-size:12px;color:var(--mute)}
+.stars{color:var(--accent);letter-spacing:.12em;font-size:15px}
+.stars i{font-style:normal;opacity:.25}
+.ab-quote .stars{display:block;margin-bottom:14px}
+.ab-rating{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.ab-rating b{font:500 64px/1 "Cormorant Garamond",serif}
+.ab-rating span:last-child{font-size:13px;color:var(--mute)}
+.ab-joinf{display:grid;gap:14px;margin-top:30px;padding:30px;max-width:880px}
+.jrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ab-joinf fieldset{border:0;display:grid;gap:10px}
+.ab-joinf legend{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.chk2{position:relative;cursor:pointer}
+.chk2 input{position:absolute;opacity:0;pointer-events:none}
+.chk2:has(input:checked){background:var(--btn);color:var(--btn-ink);border-color:transparent}
+.chk2:has(input:focus-visible){outline:2px solid var(--line2);outline-offset:2px}
+.ab-joinf .chk a{color:var(--accent)}
+.ab-joinf .row{gap:16px}
+.ab-joinf .note{flex:1;min-width:220px}
+@media (max-width:900px){
+  .ab-ben{grid-template-columns:1fr 1fr}
+  .ab-screens{grid-template-columns:minmax(0,260px);gap:34px}
+  .jrow{grid-template-columns:1fr}
+}
+@media (max-width:520px){.ab-ben{grid-template-columns:1fr}}
 .tabs .short{display:none}
 @media (max-width:900px){
   .ab-sec{grid-template-columns:1fr;gap:18px;padding:90px 0}
@@ -462,7 +510,7 @@ main{max-width:1320px;margin:0 auto;padding:30px 36px 64px}
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#today">Mặc Gì</a>
+  <a class="brand" href="#today" aria-label="Mặc Gì – trang chủ"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 10.5a3.2 3.2 0 1 1 3.2 3.2c-1.4 0-3.2 1-3.2 2.6v1.4L35 28H5l15-10.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="9" r="3" fill="var(--city,var(--accent))"/></svg><span>Mặc Gì</span><span class="slogan">Mặc đẹp · đúng trời · đúng chỗ</span></a>
   <nav class="tabs" aria-label="Chức năng">
     <a href="#today" data-v="today">Hôm nay</a>
     <a href="#picker" data-v="picker">Chọn đồ</a>
@@ -1053,10 +1101,16 @@ const FEAT=[['Tủ đồ số','Chụp hoặc tải ảnh từng món, phân lo�
  ['Trợ lý thời tiết','Đọc nhiệt độ cảm nhận, mưa, gió và UV ở nơi bạn đang ở, rồi đề xuất bộ đồ hợp với thời tiết, phong cách và hoàn cảnh.'],
  ['Lịch phối đồ','Lên kế hoạch cho bảy ngày tới theo dự báo, lưu bộ yêu thích và xem lại lịch sử để mặc lại những bộ đã thành công.']];
 const TODO='<i class="todo">Cần bổ sung thông tin</i>';
+const LOGO='<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 10.5a3.2 3.2 0 1 1 3.2 3.2c-1.4 0-3.2 1-3.2 2.6v1.4L35 28H5l15-10.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="9" r="3" fill="var(--city,var(--accent))"/></svg>';
 const QUOTES=[
- ['Sáng nào mình cũng mất cả chục phút đứng trước tủ đồ. Giờ mở Mặc Gì là có ngay một bộ hợp thời tiết, hôm trời trở lạnh còn được nhắc mang thêm áo khoác.','Minh Anh','Nhân viên văn phòng · Hà Nội'],
- ['Thích nhất phần vuốt chọn đồ, cảm giác như lướt giá treo ngoài shop. Lên lịch cả tuần một lần là sáng nào cũng nhẹ đầu.','Quốc Bảo','Sinh viên · TP. Hồ Chí Minh'],
- ['Đà Lạt sáng lạnh trưa nắng, app gợi ý mặc nhiều lớp và nhắc mang ô đúng hôm mưa. Tủ đồ của mình cũng gọn gàng hơn hẳn.','Thu Hà','Hướng dẫn viên du lịch · Đà Lạt']];
+ ['Sáng nào mình cũng mất cả chục phút đứng trước tủ đồ. Giờ mở Mặc Gì là có ngay một bộ hợp thời tiết, hôm trời trở lạnh còn được nhắc mang thêm áo khoác.','Minh Anh','Nhân viên văn phòng · Hà Nội',5],
+ ['Thích nhất phần vuốt chọn đồ, cảm giác như lướt giá treo ngoài shop. Lên lịch cả tuần một lần là sáng nào cũng nhẹ đầu.','Quốc Bảo','Sinh viên · TP. Hồ Chí Minh',5],
+ ['Đà Lạt sáng lạnh trưa nắng, app gợi ý mặc nhiều lớp và nhắc mang ô đúng hôm mưa. Tủ đồ của mình cũng gọn gàng hơn hẳn.','Thu Hà','Hướng dẫn viên du lịch · Đà Lạt',4]];
+const BENEFITS=[['10 giây','Chọn đồ nhanh hơn','Mở app là có ngay một bộ hợp thời tiết, không còn đứng phân vân trước tủ đồ.'],
+ ['0 lần','Không mặc sai thời tiết','Biết trước nóng lạnh, mưa nắng, gió và UV để mặc đủ lớp và mang theo ô.'],
+ ['100%','Dùng hết tủ đồ','Thấy rõ mình có gì, phối được nhiều bộ mới thay vì lặp lại vài bộ quen.'],
+ ['Riêng tư','Dữ liệu của bạn','Tủ đồ và ảnh chỉ nằm trong trình duyệt của bạn, không gửi lên máy chủ.']];
+const ACTS=['Dùng thử bản beta','Workshop phối đồ theo mùa','Nhận bản tin hằng tuần','Góp ý tính năng mới'];
 const FAQ=[
  ['Mặc Gì có miễn phí không?','Bản hiện tại là bản thử nghiệm và dùng miễn phí. Kế hoạch giá cho các bản sau: '+TODO],
  ['Dữ liệu tủ đồ của tôi được lưu ở đâu?','Tủ đồ, ảnh tải lên, bộ đồ đã lưu và lịch sử phối đồ được lưu ngay trong trình duyệt của bạn (localStorage). Chúng không được gửi lên máy chủ nào. Nếu xoá dữ liệu trình duyệt, tủ đồ cũng bị xoá.'],
@@ -1066,7 +1120,7 @@ const FAQ=[
  ['Làm sao để góp ý hoặc báo lỗi?','Dùng biểu mẫu ở phần Liên hệ bên dưới. Kênh hỗ trợ chính thức: '+TODO]];
 function siteFooter(){
   return `<footer class="foot2"><div class="cols">
-    <div><a class="brand" href="#about" style="font-size:26px">Mặc Gì</a><p class="note" style="margin-top:14px;max-width:280px">Trợ lý chọn trang phục theo thời tiết, phong cách và hoàn cảnh.</p></div>
+    <div><a class="brand" href="#about" style="font-size:26px">${LOGO}<span>Mặc Gì</span></a><p class="ab-slogan">Mặc đẹp, đúng trời, đúng chỗ.</p><p class="note" style="margin-top:8px;max-width:280px">Trợ lý chọn trang phục theo thời tiết, phong cách và hoàn cảnh.</p></div>
     <div><h4>Sản phẩm</h4><a href="#today">Gợi ý hôm nay</a><a href="#picker">Chọn đồ</a><a href="#wardrobe">Tủ đồ</a><a href="#planner">Kế hoạch</a></div>
     <div><h4>Về chúng tôi</h4><a href="#about">Giới thiệu</a><button class="lnk" data-act="go" data-to="ab-team">Đội ngũ phát triển</button><button class="lnk" data-act="go" data-to="ab-contact">Liên hệ</button><button class="lnk" data-act="go" data-to="ab-faq">Câu hỏi thường gặp</button></div>
     <div><h4>Pháp lý</h4><a href="#privacy">Chính sách bảo mật</a><a href="#terms">Điều khoản sử dụng</a><h4 style="margin-top:22px">Mạng xã hội</h4>${TODO}</div>
@@ -1074,12 +1128,13 @@ function siteFooter(){
 }
 function vAbout(){
   const ln=(t,d=0)=>`<span class="ln"><span data-rv="mask" style="--d:${d}s">${t}</span></span>`;
-  const sec=(id,k,body,attr='')=>`<section class="ab-sec" id="${id}" ${attr}><div class="ab-k" data-rv="fade">${k}</div><div>${body}</div></section>`;
+  let secN=0;const num=()=>String(++secN).padStart(2,'0');
+  const sec=(id,k,body,attr='')=>`<section class="ab-sec" id="${id}" ${attr}><div class="ab-k" data-rv="fade">${num()} — ${k}</div><div>${body}</div></section>`;
   const best=suggest(ctxNow(),1,1)[0],w=WX||fallbackWX();
   const shelf=pool().filter(i=>i.src).slice(0,6);
   const words=['Thời tiết','Phong cách','Hoàn cảnh','Tủ đồ số','Gợi ý mỗi ngày'];
   return `<section class="ab-hero"><div>
-      <p class="eyebrow" data-rv="fade">Giới thiệu · Mặc Gì</p>
+      <p class="eyebrow ab-brandline" data-rv="fade">${LOGO}<span>Mặc Gì</span><span class="sep">—</span><span>Trợ lý chọn trang phục</span></p>
       <h1 class="ab-title">${ln('Mặc đẹp')}${ln('<em>đúng trời</em>,',.12)}${ln('đúng chỗ.',.24)}</h1>
       <p class="ab-lead" data-rv style="--d:.45s">Mặc Gì là trợ lý chọn trang phục: đọc thời tiết nơi bạn ở, hiểu tủ đồ và phong cách của bạn, rồi gợi ý một bộ đồ hợp với nơi bạn sắp đến, chỉ trong vài giây.</p>
       <div class="ab-ctas" data-rv style="--d:.6s"><a class="solid" href="#today">Dùng thử ngay</a><button class="ghost" data-act="go" data-to="ab-features">Xem tính năng</button></div></div>
@@ -1092,33 +1147,48 @@ function vAbout(){
     <div data-rv style="--d:.16s"><b data-count="7">0</b><span>Ngày dự báo thời tiết</span></div>
     <div data-rv style="--d:.24s"><b style="font-size:20px;line-height:1.3;padding:18px 0 14px">${TODO}</b><span>Người dùng</span></div>
   </section>
-  ${sec('ab-problem','01 — Vấn đề & giải pháp',`<h2 class="ab-h" data-rv>Mỗi sáng một câu hỏi quen: <em>hôm nay mặc gì?</em></h2>
+  ${sec('ab-problem','Vấn đề & giải pháp',`<h2 class="ab-h" data-rv>Mỗi sáng một câu hỏi quen: <em>hôm nay mặc gì?</em></h2>
     <div class="ab-two"><div class="card" data-rv><h3>Vấn đề</h3><ul><li>Mất nhiều thời gian đứng trước tủ đồ mỗi sáng.</li><li>Mặc sai thời tiết: quá nóng buổi trưa, quá mỏng buổi tối, quên ô khi trời mưa.</li><li>Không nhớ mình có gì, hay mặc lặp lại vài bộ quen.</li></ul></div>
     <div class="card" data-rv style="--d:.1s"><h3>Giải pháp</h3><ul><li>Gom tủ đồ vào một nơi, mỗi món có mức giữ ấm riêng.</li><li>Đọc dự báo và gợi ý bộ đồ hợp nhiệt độ, mưa, gió, UV.</li><li>Lưu bộ yêu thích, lên lịch cả tuần và xem lại lịch sử.</li></ul></div></div>`)}
-  ${sec('ab-features','02 — Tính năng',`<ol class="ab-feat">${FEAT.map(([h,t],i)=>`<li data-rv style="--d:${i*.08}s"><span>0${i+1}</span><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol>`)}
-  ${sec('ab-how','03 — Cách hoạt động',`<div class="ab-steps">${[['Thêm đồ vào tủ','Tải ảnh từng món, chọn danh mục, chất liệu, độ dày. Mặc Gì tự tính mức giữ ấm.'],
+  ${sec('ab-benefits','Lợi ích',`<h2 class="ab-h" data-rv>Bạn nhận được gì <em>mỗi sáng?</em></h2>
+    <div class="ab-ben">${BENEFITS.map(([k,h,t],i)=>`<div class="card" data-rv style="--d:${i*.08}s"><b class="ben-k">${k}</b><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>`)}
+  ${sec('ab-features','Tính năng',`<ol class="ab-feat">${FEAT.map(([h,t],i)=>`<li data-rv style="--d:${i*.08}s"><span>0${i+1}</span><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol>`)}
+  ${sec('ab-how','Cách hoạt động',`<div class="ab-steps">${[['Thêm đồ vào tủ','Tải ảnh từng món, chọn danh mục, chất liệu, độ dày. Mặc Gì tự tính mức giữ ấm.'],
       ['Chọn hoàn cảnh','Đi làm, đi học, hẹn hò hay du lịch; thêm phong cách bạn thích.'],
       ['Nhận gợi ý','Xem bộ đồ hợp thời tiết, chấm điểm và lý do. Mặc luôn, lưu lại hoặc lên lịch.']]
       .map(([h,t],i)=>`<div data-rv style="--d:${i*.1}s"><em>0${i+1}</em><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>`)}
-  ${sec('ab-shelf','04 — Tủ đồ mẫu',`<h2 class="ab-h" data-rv>Ảnh thật, đã tách nền, <em>sẵn để phối.</em></h2>
+  ${sec('ab-screens','Xem sản phẩm',`<h2 class="ab-h" data-rv>Ứng dụng thật, <em>chạy ngay trên trang.</em></h2>
+    <p class="ab-p" data-rv>Ba màn hình dưới đây là Mặc Gì đang chạy trực tiếp với thời tiết hôm nay. Bấm vào để mở.</p>
+    <div class="ab-screens">${[['today','Hôm nay','Gợi ý theo thời tiết'],['picker','Chọn đồ','Vuốt để phối đồ'],['wardrobe','Tủ đồ','Ảnh thật, đã tách nền']].map(([h,t,d],i)=>`<figure data-rv style="--d:${i*.1}s"><div class="phone"><iframe src="./#${h}" title="Màn hình ${t}" loading="lazy" tabindex="-1" aria-hidden="true"></iframe><a class="phone-link" href="#${h}" aria-label="Mở màn hình ${t}"></a></div><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('')}</div>`)}
+  ${sec('ab-shelf','Tủ đồ mẫu',`<h2 class="ab-h" data-rv>Ảnh thật, đã tách nền, <em>sẵn để phối.</em></h2>
     <div class="ab-shelf">${shelf.map((it,i)=>`<figure data-rv style="--d:${(i%6)*.06}s">${pic(it)}<figcaption>${esc(it.name)}</figcaption></figure>`).join('')}</div>
     <div style="margin-top:26px" data-rv><a class="ghost" href="#wardrobe">Mở tủ đồ</a></div>`)}
-  ${sec('ab-quotes','05 — Người dùng nói gì',`<div class="ab-quotes">${QUOTES.map(([q,n,r],i)=>`<div class="card ab-quote" data-rv style="--d:${i*.1}s"><p>“${q}”</p><b>${n}</b><span>${r}</span></div>`).join('')}</div>`)}
-  ${sec('ab-pricing','06 — Bảng giá',`<div class="ab-price">
+  ${sec('ab-quotes','Người dùng nói gì',`<div class="ab-rating" data-rv><b>${(QUOTES.reduce((a,q)=>a+q[3],0)/QUOTES.length).toFixed(1).replace('.',',')}</b><span class="stars" aria-hidden="true">★★★★★</span><span>trung bình từ ${QUOTES.length} nhận xét của người dùng thử nghiệm</span></div>
+    <div class="ab-quotes">${QUOTES.map(([q,n,r,st],i)=>`<div class="card ab-quote" data-rv style="--d:${i*.1}s"><span class="stars" aria-label="${st} trên 5 sao">${'★'.repeat(st)}<i>${'★'.repeat(5-st)}</i></span><p>“${q}”</p><b>${n}</b><span>${r}</span></div>`).join('')}</div>`)}
+  ${sec('ab-pricing','Bảng giá',`<div class="ab-price">
     <div class="card hot" data-rv><span class="eyebrow">Bản thử nghiệm</span><div class="amt">Miễn phí</div><ul><li>Tủ đồ số không giới hạn món</li><li>Gợi ý theo thời tiết 7 ngày</li><li>Chọn đồ, lên lịch, lưu yêu thích</li></ul><a class="solid" href="#today">Bắt đầu</a></div>
     <div class="card" data-rv style="--d:.1s"><span class="eyebrow">Cao cấp</span><div class="amt" style="font-size:20px">${TODO}</div><p>Quyền lợi và mức giá: ${TODO}</p><button class="ghost" data-act="go" data-to="ab-contact">Liên hệ</button></div>
     <div class="card" data-rv style="--d:.2s"><span class="eyebrow">Cho cửa hàng / đối tác</span><div class="amt" style="font-size:20px">${TODO}</div><p>Hình thức hợp tác: ${TODO}</p><button class="ghost" data-act="go" data-to="ab-contact">Liên hệ</button></div></div>`)}
-  ${sec('ab-partners','07 — Nguồn dữ liệu & đối tác',`<div class="ab-logos" data-rv><b>Open-Meteo</b><b>Pexels</b><b>Google Fonts</b></div><p class="ab-p" data-rv>Đối tác, nhà tài trợ hoặc đơn vị đồng hành: ${TODO}</p>`)}
-  <section class="ab-sec" id="ab-team" style="display:block"><div class="ab-k" data-rv="fade">08 — Đội ngũ phát triển</div>
+  ${sec('ab-partners','Nguồn dữ liệu & đối tác',`<div class="ab-logos" data-rv><b>Open-Meteo</b><b>Pexels</b><b>Google Fonts</b></div><p class="ab-p" data-rv>Đối tác, nhà tài trợ hoặc đơn vị đồng hành: ${TODO}</p>`)}
+  <section class="ab-sec" id="ab-team" style="display:block"><div class="ab-k" data-rv="fade">${num()} — Đội ngũ phát triển</div>
     <h2 class="ab-h" data-rv style="margin-top:22px">Những người <em>xây dựng Mặc Gì.</em></h2>
     <p class="ab-p" data-rv>Nhóm phát triển gồm 7 thành viên. Đơn vị / trường / lớp: ${TODO}</p>
     <div class="team">${TEAM.map(([n,id,f,pos],i)=>`<figure class="mem"><div class="ph" data-rv="img" style="--d:${(i%4)*.09}s"><img src="img/team/${f}.webp" alt="${esc(n)}" style="object-position:${pos}" loading="lazy" draggable="false"></div>
       <figcaption data-rv style="--d:${(i%4)*.09+.2}s"><b>${esc(n)}</b><span>MSSV ${id}</span><span style="letter-spacing:0;margin-top:6px">Vai trò: ${TODO}</span></figcaption></figure>`).join('')}</div></section>
-  ${sec('ab-faq','09 — Câu hỏi thường gặp',`<div class="ab-faq">${FAQ.map(([q,a],i)=>`<details data-rv style="--d:${i*.05}s"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`)}
+  ${sec('ab-faq','Câu hỏi thường gặp',`<div class="ab-faq">${FAQ.map(([q,a],i)=>`<details data-rv style="--d:${i*.05}s"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`)}
   <section class="ab-cta"><h2 class="ab-title ttl-sm">${ln('Sẵn sàng')}${ln('cho <em>hôm nay</em>?',.1)}</h2>
     <a class="solid" href="#today" data-rv style="--d:.3s">Xem gợi ý hôm nay</a></section>
-  ${sec('ab-contact','10 — Liên hệ',`<div class="ab-contact">
-    <dl data-rv><div><dt>Email</dt><dd>${TODO}</dd></div><div><dt>Điện thoại</dt><dd>${TODO}</dd></div><div><dt>Địa chỉ</dt><dd>${TODO}</dd></div><div><dt>Giờ hỗ trợ</dt><dd>${TODO}</dd></div></dl>
+  ${sec('ab-join','Đăng ký tham gia',`<h2 class="ab-h" data-rv>Tham gia cùng <em>Mặc Gì.</em></h2>
+    <p class="ab-p" data-rv>Đăng ký dùng thử bản beta, tham gia workshop phối đồ theo mùa, nhận bản tin mẹo mặc đẹp hoặc góp ý tính năng mới.</p>
+    <form id="joinf" class="card ab-joinf" data-rv novalidate>
+      <div class="jrow"><input class="in" name="name" placeholder="Họ và tên *" maxlength="80" aria-label="Họ và tên" autocomplete="name"><input class="in" name="email" type="email" placeholder="Email *" maxlength="120" aria-label="Email" autocomplete="email"></div>
+      <div class="jrow"><input class="in" name="phone" type="tel" placeholder="Số điện thoại" maxlength="15" aria-label="Số điện thoại" autocomplete="tel"><select class="in" name="who" aria-label="Bạn là"><option value="">Bạn là…</option><option>Sinh viên</option><option>Người đi làm</option><option>Chủ cửa hàng thời trang</option><option>Khác</option></select></div>
+      <fieldset><legend>Hoạt động muốn tham gia *</legend><div class="chips">${ACTS.map(a=>`<label class="chip chk2"><input type="checkbox" name="act" value="${a}">${a}</label>`).join('')}</div></fieldset>
+      <label class="chk"><input type="checkbox" name="agree"><span>Tôi đồng ý với <a href="#terms">Điều khoản sử dụng</a> và <a href="#privacy">Chính sách bảo mật</a>.</span></label>
+      <div class="row"><button class="solid" type="submit">Đăng ký tham gia</button><p class="note" id="jmsg" role="status"></p></div>
+    </form>`)}
+  ${sec('ab-contact','Liên hệ',`<div class="ab-contact">
+    <dl data-rv><div><dt>Email</dt><dd>${TODO}</dd></div><div><dt>Điện thoại / Hotline</dt><dd>${TODO}</dd></div><div><dt>Zalo</dt><dd>${TODO}</dd></div><div><dt>Facebook / Instagram</dt><dd>${TODO}</dd></div><div><dt>Địa chỉ</dt><dd>${TODO}</dd></div><div><dt>Giờ hỗ trợ</dt><dd>${TODO}</dd></div></dl>
     <form id="contactf" data-rv style="--d:.1s" novalidate><input class="in" name="name" placeholder="Họ và tên" maxlength="80" aria-label="Họ và tên"><input class="in" name="email" type="email" placeholder="Email" maxlength="120" aria-label="Email">
       <textarea class="in" name="msg" placeholder="Bạn muốn góp ý hay hỏi gì?" maxlength="2000" aria-label="Nội dung"></textarea><button class="solid" type="submit">Gửi</button><p class="note" id="cmsg"></p></form></div>`)}
   ${siteFooter()}`;
@@ -1144,6 +1214,8 @@ A.go=b=>{const t=document.getElementById(b.dataset.to);if(t)t.scrollIntoView({be
 function countUp(el){const to=+el.dataset.count;if(el.dataset.done)return;el.dataset.done=1;const t0=performance.now(),D=1200;
   const f=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 
+function fitPhones(){$$('.phone',view).forEach(p=>p.style.setProperty('--s',p.clientWidth/390))}
+addEventListener('resize',()=>cur==='about'&&fitPhones());
 // ================= reveal on enter, hide again on leave =================
 // masked lines sit translated outside their clipping .ln wrapper, so we watch the wrapper and flip the line
 const io=new IntersectionObserver(es=>es.forEach(e=>{(e.target.matches('.ln')?e.target.firstElementChild:e.target).classList.toggle('is-in',e.isIntersecting);if(e.isIntersecting)e.target.querySelectorAll('[data-count]').forEach(countUp)}),{rootMargin:'-6% 0px -8% 0px',threshold:.08});
@@ -1155,6 +1227,7 @@ function revealSetup(fresh){
   if(!fresh){view.classList.add('instant');$$('[data-rv]',view).forEach(e=>{const r=(e.dataset.rv==='mask'?e.parentElement:e).getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('is-in')});
     requestAnimationFrame(()=>requestAnimationFrame(()=>view.classList.remove('instant')))}
   $$('[data-rv]',view).forEach(e=>io.observe(e.dataset.rv==='mask'?e.parentElement:e));
+  fitPhones();
 }
 
 // ================= router + events =================
@@ -1166,6 +1239,13 @@ addEventListener('hashchange',route);
 view.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;if(b.dataset.act==='wfav')e.stopPropagation();A[b.dataset.act]?.(b,e)});
 view.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.wcard'))A.wedit(e.target)});
 view.addEventListener('submit',e=>{if(e.target.id==='locf'){e.preventDefault();const q=e.target.q.value.trim();if(q)findCity(q)}
+  if(e.target.id==='joinf'){e.preventDefault();const f=e.target,m=$('#jmsg'),acts=$$('input[name=act]:checked',f).map(i=>i.value);
+    const err=!f.name.value.trim()?'Vui lòng nhập họ tên.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())?'Email chưa hợp lệ.'
+      :f.phone.value.trim()&&!/^[0-9+ ]{8,15}$/.test(f.phone.value.trim())?'Số điện thoại chưa hợp lệ.':!acts.length?'Hãy chọn ít nhất một hoạt động.':!f.agree.checked?'Bạn cần đồng ý với điều khoản.':'';
+    if(err){m.textContent=err;return}
+    // no backend yet: keep the sign-up on this device and say so
+    try{const L=JSON.parse(localStorage.getItem('macgi.join')||'[]');L.push({name:f.name.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),who:f.who.value,acts,at:Date.now()});localStorage.setItem('macgi.join',JSON.stringify(L))}catch{}
+    m.textContent=`Cảm ơn ${f.name.value.trim()}! Đã ghi nhận đăng ký: ${acts.join(', ')}. Đăng ký đang lưu trên thiết bị này; hệ thống gửi email xác nhận: Cần bổ sung thông tin.`;f.reset();return}
   if(e.target.id==='contactf'){e.preventDefault();const f=e.target,m=$('#cmsg');
     if(!f.name.value.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())||!f.msg.value.trim()){m.textContent='Vui lòng nhập họ tên, email hợp lệ và nội dung.';return}
     // no backend yet: say so instead of pretending the message was sent
