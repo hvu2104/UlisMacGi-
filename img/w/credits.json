@@ -1,0 +1,86 @@
+{
+ "tee-black": {
+  "id": 8532616,
+  "w": 771,
+  "h": 900,
+  "color": "#0e0e0e",
+  "url": "https://www.pexels.com/photo/8532616/"
+ },
+ "tee-white": {
+  "id": 18257675,
+  "w": 782,
+  "h": 900,
+  "color": "#e5e2e1",
+  "url": "https://www.pexels.com/photo/18257675/"
+ },
+ "sweater-stripe": {
+  "id": 45982,
+  "w": 900,
+  "h": 672,
+  "color": "#565765",
+  "url": "https://www.pexels.com/photo/45982/"
+ },
+ "jeans": {
+  "id": 1082528,
+  "w": 418,
+  "h": 687,
+  "color": "#768393",
+  "url": "https://www.pexels.com/photo/1082528/"
+ },
+ "shorts-denim": {
+  "id": 4554337,
+  "w": 900,
+  "h": 718,
+  "color": "#adc5d4",
+  "url": "https://www.pexels.com/photo/4554337/"
+ },
+ "sneaker-grey": {
+  "id": 1456733,
+  "w": 808,
+  "h": 857,
+  "color": "#c1c3c3",
+  "url": "https://www.pexels.com/photo/1456733/"
+ },
+ "sneaker-white": {
+  "id": 36581188,
+  "w": 900,
+  "h": 518,
+  "color": "#a57b6d",
+  "url": "https://www.pexels.com/photo/36581188/"
+ },
+ "hightop-black": {
+  "id": 20547378,
+  "w": 900,
+  "h": 801,
+  "color": "#64605e",
+  "url": "https://www.pexels.com/photo/20547378/"
+ },
+ "loafer-chunky": {
+  "id": 27204303,
+  "w": 792,
+  "h": 900,
+  "color": "#c4ac9a",
+  "url": "https://www.pexels.com/photo/27204303/"
+ },
+ "heels-nude": {
+  "id": 28821783,
+  "w": 714,
+  "h": 900,
+  "color": "#c8a88f",
+  "url": "https://www.pexels.com/photo/28821783/"
+ },
+ "sunglasses-black": {
+  "id": 26575042,
+  "w": 900,
+  "h": 525,
+  "color": "#7a5359",
+  "url": "https://www.pexels.com/photo/26575042/"
+ },
+ "cap-trucker": {
+  "id": 26956136,
+  "w": 900,
+  "h": 519,
+  "color": "#5f6760",
+  "url": "https://www.pexels.com/photo/26956136/"
+ }
+}
