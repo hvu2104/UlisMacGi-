@@ -11,14 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ease:cubic-bezier(.2,.8,.2,1)}
-[data-theme=noir]{--bg:#0b0b0c;--bg2:#141416;--card:#141416;--ink:#f1efec;--mute:#8d8a86;--line:rgba(241,239,236,.12);--line2:rgba(241,239,236,.45);
-  --btn:#f1efec;--btn-ink:#0b0b0c;--chip:#1b1b1e;--accent:#b3121b;--band:#0f0f11;--band-ink:#8d8a86;--brand:#f1efec;--shadow:rgba(0,0,0,.55);--icstroke:rgba(241,239,236,.35);
+[data-theme=noir]{--bg:#F3ECE1;--bg2:#EAE1D3;--card:#FBF7F0;--ink:#1B2A4A;--head:#14213D;--mute:#5E6A80;--line:rgba(27,42,74,.13);--line2:rgba(27,42,74,.32);
+  --btn:#1B2A4A;--btn-ink:#F7F1E7;--chip:#FBF7F0;--accent:#2E4C8A;--band:#1B2A4A;--band-ink:#EDE4D6;--brand:#1B2A4A;--shadow:rgba(27,42,74,.16);--icstroke:rgba(27,42,74,.3);
   --rail:linear-gradient(#fafafa 0%,#b9bcc1 28%,#5d6066 55%,#a9adb3 78%,#e6e7e9 100%);
-  --glow:radial-gradient(ellipse 80% 50% at 50% 0%,#1c1c1f,#0b0b0c 70%)}
-[data-theme=blush]{--bg:#F2E1D8;--bg2:#F7ECE6;--card:#FBF5F1;--ink:#3A2620;--mute:#8A6F66;--line:#E3CFC6;--line2:#C9A99C;
-  --btn:#1E1310;--btn-ink:#FBF1EC;--chip:#FFF8F4;--accent:#B88068;--band:#EEDAD0;--band-ink:#8A6F66;--brand:#B88068;--shadow:rgba(96,52,38,.2);--icstroke:rgba(58,38,32,.3);
+  --glow:radial-gradient(130% 60% at 50% 0%,#FAF5EC,#F3ECE1 70%)}
+[data-theme=blush]{--bg:#FBF4F0;--bg2:#F5E7E2;--card:#FFFCFA;--ink:#3B2226;--head:#7A1F2B;--mute:#866468;--line:#EEDCD7;--line2:#CFA7A8;
+  --btn:#7A1F2B;--btn-ink:#FFF6F3;--chip:#FFFCFA;--accent:#7A1F2B;--band:#7A1F2B;--band-ink:#FBEDEA;--brand:#7A1F2B;--shadow:rgba(122,31,43,.14);--icstroke:rgba(59,34,38,.3);
   --rail:linear-gradient(#f6dccd 0%,#d6a68e 30%,#a46a55 58%,#c99079 80%,#efc8b5 100%);
-  --glow:radial-gradient(130% 60% at 50% 0%,#F8EBE3,#F2E1D8 70%)}
+  --glow:radial-gradient(130% 60% at 50% 0%,#FFF9F6,#FBF4F0 70%)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
 body{min-height:100vh;background:var(--glow) var(--bg);background-attachment:fixed;color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:40px;transition:color .4s}
@@ -204,7 +204,6 @@ main{max-width:1320px;margin:0 auto;padding:30px 36px 64px}
 .dslot{min-height:180px;border:1px dashed var(--line2);border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:center}
 .dslot.full{border-style:solid;border-color:var(--line)}
 .worn{font-size:11px;font-weight:600;color:#2f6b4a;letter-spacing:.08em;text-transform:uppercase}
-[data-theme=noir] .worn{color:#7fd1a2}
 .ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:18px 0 40px}
 .ocard .in{height:34px;margin:10px 0 6px;font-weight:600}
 .hist{display:grid;gap:10px;margin-top:18px}
@@ -242,7 +241,6 @@ main{max-width:1320px;margin:0 auto;padding:30px 36px 64px}
 .band span{padding-right:22px}
 @keyframes mq{to{transform:translateX(-50%)}}
 .toast{position:fixed;left:50%;bottom:62px;z-index:80;background:#1E1310;color:#FBF1EC;font-size:12.5px;font-weight:600;padding:10px 20px;border-radius:40px;opacity:0;transform:translate(-50%,8px);transition:opacity .22s,transform .3s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-[data-theme=noir] .toast{background:#f1efec;color:#0b0b0c}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -506,6 +504,81 @@ main{max-width:1320px;margin:0 auto;padding:30px 36px 64px}
 }
 @media (prefers-reduced-motion:reduce){[data-rv],[data-rv] img{opacity:1!important;transform:none!important;clip-path:none!important}.ab-marq .tr{animation:none!important}}
 
+
+/* ===== v5: light themes, larger centred type, outfit cards ===== */
+body{font-size:16px}
+.tabs a{font-size:13.5px;padding:10px 16px}
+.chip{font-size:14px;padding:9px 16px}
+.solid,.ghost{font-size:13px;height:46px;padding:0 22px}
+.sm{height:38px;padding:0 16px;font-size:12px}
+.note{font-size:14px}
+.sub{font-size:17px;max-width:640px}
+.h3{font-size:13px}
+.reasons li{font-size:15px}
+.hl,.h2,.ab-title,.ab-h,.legal h1{color:var(--head)}
+main>.h2,main>.sub{text-align:center;margin-left:auto;margin-right:auto}
+.wtop{flex-direction:column;align-items:center;text-align:center}
+.wtop .sub{margin-left:auto;margin-right:auto}
+main>.chips{justify-content:center}
+.picker>div>.row{flex-direction:column;align-items:center;gap:14px}
+.picker>div>.row .chips{justify-content:center}
+.pk-cap b{font-size:24px}.pk-cap span{font-size:14px}
+.it .pic,.it.face .pic{filter:drop-shadow(0 16px 18px var(--shadow))}
+.it:not(.face) .pic{opacity:.72}
+.t-hero{text-align:center;padding:12px 0 24px}
+.t-hero .hl{font-size:clamp(46px,5.6vw,84px)}
+.t-hero .sub{margin:14px auto 0}
+.ctx{justify-items:center;margin-bottom:26px;text-align:center}
+.ctx .row{flex-direction:column;align-items:center;gap:10px}
+.ctx .lab{min-width:0}
+.ctx .chips{justify-content:center}
+.oc{display:flex;flex-direction:column;gap:12px;padding:18px 16px;border:1px solid var(--line2);border-radius:26px;background:var(--card);box-shadow:0 14px 30px var(--shadow)}
+.oc>div{display:flex;justify-content:center;gap:10px}
+.oc .pic{flex:1 1 0;min-width:0;height:100%}
+.oc .pic img{object-position:50% 50%;filter:none}
+.oc-up,.oc-low{height:var(--hu,170px)}
+.oc-dress{height:calc(var(--hu,170px)*2 + 12px)}
+.oc-shoe{height:var(--hs,70px)}
+.oc-acc{height:var(--ha,46px)}
+.oc.lg{--hu:190px;--hs:80px;--ha:50px;padding:22px 20px}
+.oc.sm{--hu:76px;--hs:32px;--ha:22px;padding:10px;gap:6px;border-radius:16px;box-shadow:none}
+.t-main{overflow:hidden;padding:6px 0 10px}
+.ocar{position:relative;height:640px;perspective:1300px;max-width:1100px;margin:0 auto}
+.ocar-it{position:absolute;left:50%;top:10px;width:300px;transition:transform .6s var(--ease),opacity .4s;cursor:pointer}
+.ocar.nt .ocar-it{transition:none}
+.ocar-it.on{cursor:default}
+.ocar-it:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:26px}
+.ocar-arr{position:absolute;top:42%;width:52px;height:52px;display:grid;place-items:center;background:var(--btn);color:var(--btn-ink);border-radius:10px;z-index:20;transition:transform .2s}
+.ocar-arr:hover{transform:scale(1.06)}
+.ocar-arr.prev{left:3%}.ocar-arr.next{right:3%}
+.sinfo{max-width:780px;margin:0 auto;text-align:center}
+.sinfo .score{justify-content:center}
+.sinfo .reasons{display:inline-grid;text-align:left;grid-template-columns:1fr 1fr;gap:8px 30px;margin-top:16px}
+.sinfo .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sinfo .actions .solid,.sinfo .actions .ghost{width:auto}
+.t-more{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:18px;margin-top:60px;padding-top:30px;border-top:1px solid var(--line)}
+.wx.compact{padding:18px;gap:4px 14px}
+.wx.compact .t{font-size:52px}
+.wx.compact .cond{font-size:15px}
+.wx.compact dl{grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;padding-top:10px}
+.wx.compact dd{font-size:14px}
+.wx.compact .loc{margin-top:10px}
+.wx.compact .sim{flex-wrap:wrap;gap:8px;font-size:13px}
+.t-more .week{grid-template-columns:repeat(4,1fr)}
+.t-more .advice li{font-size:14px;padding:9px 0}
+.dslot .oc,.ocard .oc{margin:0 auto;width:100%;max-width:220px}
+.plist .oc{width:110px}
+@media (max-width:1060px){.t-more{grid-template-columns:1fr}}
+@media (max-width:760px){
+  body{font-size:15px}
+  .tabs a{font-size:10.5px;padding:8px 5px}
+  .ocar{height:520px}
+  .ocar-it{width:230px}
+  .oc.lg{--hu:146px;--hs:60px;--ha:40px;padding:16px 14px}
+  .ocar-arr{width:42px;height:42px;top:40%}
+  .ocar-arr.prev{left:2px}.ocar-arr.next{right:2px}
+  .sinfo .reasons{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -586,11 +659,51 @@ const SEED=[
  S0('Giày slingback nâu','shoes','da',1,'#8a5a43',['Thanh lịch','Nữ tính'],['Đi làm','Hẹn hò','Tiệc tối','Dạo phố'],'f',{src:'sneaker-white'}),
  S0('Giày cao gót nude','shoes','da',1,'#d7b49a',['Nữ tính','Thanh lịch'],['Tiệc tối','Hẹn hò','Đi làm'],'f',{src:'heels-nude'}),
  S0('Kính râm đồi mồi','acc','poly',1,'#5b3b2e',['Tối giản','Thanh lịch','Cổ điển'],['Dạo phố','Du lịch','Hẹn hò'],'u',{src:'sunglasses-black',tag:'sun'}),
- S0('Mũ trucker','acc','cotton',1,'#2f6b4a',['Streetwear','Năng động'],['Dạo phố','Du lịch','Thể thao','Đi học'],'u',{src:'cap-trucker',tag:'sun'})
-].map((it,i)=>({id:'seed-'+i,tag:'',long:false,wp:false,fav:false,img:null,spr:null,...it,src:it.src?'img/w/'+it.src+'.webp':null}));
+ S0('Mũ trucker','acc','cotton',1,'#2f6b4a',['Streetwear','Năng động'],['Dạo phố','Du lịch','Thể thao','Đi học'],'u',{src:'cap-trucker',tag:'sun'}),
+ S0('Hoodie xám','top','ni',2,'#6b7078',['Streetwear','Năng động'],[...CASUAL,'Ở nhà'],'u',{src:'d/9901',long:true}),
+ S0('Hoodie xanh navy','top','ni',2,'#1f2747',['Streetwear','Năng động','Tối giản'],[...CASUAL,'Thể thao'],'u',{src:'d/9910',long:true}),
+ S0('Sơ mi hồng phấn','top','cotton',1,'#efc1c4',['Thanh lịch','Nữ tính','Công sở'],['Đi làm','Hẹn hò','Dạo phố','Đi học'],'u',{src:'d/9903',long:true}),
+ S0('Áo thun trắng ôm','top','cotton',1,'#efeeea',['Tối giản','Nữ tính'],['Đi học','Dạo phố','Đi làm','Ở nhà'],'f',{src:'d/9905'}),
+ S0('Áo blouse trắng tay phồng','top','cotton',1,'#f5f3ef',['Nữ tính','Thanh lịch','Cổ điển'],['Hẹn hò','Dạo phố','Đi làm'],'f',{src:'d/9909'}),
+ S0('Sơ mi hoạ tiết cam','top','linen',1,'#e9883f',['Streetwear','Năng động'],['Du lịch','Dạo phố'],'u',{src:'d/9913'}),
+ S0('Áo len vặn thừng kem','top','len',3,'#e2dccf',['Cổ điển','Tối giản'],['Đi làm','Đi học','Dạo phố','Du lịch','Hẹn hò'],'u',{src:'d/9914',long:true}),
+ S0('Áo len vặn thừng vàng kem','top','len',2,'#f2e6c4',['Nữ tính','Cổ điển'],['Đi học','Dạo phố','Hẹn hò','Du lịch'],'f',{src:'d/9915',long:true}),
+ S0('Quần ống rộng be','bottom','poly',2,'#d8bd9c',['Thanh lịch','Tối giản','Công sở'],['Đi làm','Hẹn hò','Dạo phố'],'f',{src:'d/9904'}),
+ S0('Quần jogger xám','bottom','ni',2,'#c4c4c6',['Năng động','Streetwear'],['Thể thao','Ở nhà','Du lịch'],'u',{src:'d/9906'}),
+ S0('Quần kaki nâu','bottom','kaki',2,'#b08a55',['Tối giản','Công sở','Cổ điển'],['Đi làm','Đi học','Dạo phố','Du lịch'],'m',{src:'d/9907'}),
+ S0('Quần jean ống rộng','bottom','denim',2,'#b7c9de',['Streetwear','Nữ tính','Năng động'],['Đi học','Dạo phố','Du lịch'],'f',{src:'d/9908'}),
+ S0('Quần tây đen','bottom','poly',2,'#121214',['Công sở','Thanh lịch','Tối giản'],['Đi làm','Tiệc tối','Hẹn hò'],'u',{src:'d/9911'}),
+ S0('Chân váy satin đen','bottom','lua',1,'#121212',['Thanh lịch','Nữ tính','Tối giản'],['Đi làm','Tiệc tối','Hẹn hò'],'f',{src:'d/9920'}),
+ S0('Áo khoác dạ nâu','outer','len',3,'#7a5a4a',['Cổ điển','Thanh lịch','Công sở'],['Đi làm','Dạo phố','Hẹn hò','Du lịch'],'u',{src:'d/9902',long:true}),
+ S0('Trench coat be','outer','kaki',2,'#c9a47e',['Cổ điển','Thanh lịch','Công sở'],['Đi làm','Dạo phố','Du lịch','Hẹn hò'],'u',{src:'d/9912',long:true,wp:true}),
+ S0('Blazer dạ kẻ nâu','outer','len',2,'#5a3f30',['Công sở','Cổ điển','Thanh lịch'],['Đi làm','Tiệc tối','Hẹn hò'],'m',{src:'d/9916',long:true}),
+ S0('Áo khoác jean','outer','denim',2,'#8fb0d4',['Streetwear','Năng động'],['Đi học','Dạo phố','Du lịch'],'u',{src:'d/9917',long:true}),
+ S0('Blazer đen','outer','poly',2,'#141414',['Công sở','Thanh lịch','Tối giản'],['Đi làm','Tiệc tối','Hẹn hò'],'u',{src:'d/9919',long:true}),
+ S0('Cardigan len kem','outer','len',1,'#e6ddd0',['Nữ tính','Cổ điển','Tối giản'],['Đi học','Đi làm','Hẹn hò','Dạo phố'],'f',{src:'d/9921',long:true}),
+ S0('Giày lười da nâu','shoes','da',1,'#7a3b22',['Công sở','Thanh lịch','Cổ điển'],['Đi làm','Hẹn hò','Tiệc tối','Dạo phố'],'m',{src:'d/9932'}),
+ S0('Giày búp bê bạc','shoes','da',1,'#cfcfd2',['Nữ tính','Thanh lịch'],['Đi làm','Hẹn hò','Dạo phố','Đi học'],'f',{src:'d/9933'}),
+ S0('Dép quai ngang đen','shoes','poly',1,'#141414',['Năng động','Tối giản'],['Ở nhà','Du lịch','Dạo phố','Thể thao'],'u',{src:'d/9934',wp:true}),
+ S0('Sandal đế cói','shoes','da',1,'#d9bf9f',['Nữ tính'],['Dạo phố','Du lịch','Hẹn hò'],'f',{src:'d/9935'}),
+ S0('Giày Mary Jane đen','shoes','da',1,'#141414',['Nữ tính','Cổ điển','Thanh lịch'],['Đi học','Đi làm','Hẹn hò'],'f',{src:'d/9936'}),
+ S0('Sneaker chunky đen','shoes','poly',1,'#1a1a1a',['Streetwear','Năng động'],[...CASUAL,'Thể thao'],'u',{src:'d/9937'}),
+ S0('Giày bệt be','shoes','da',1,'#d6b896',['Nữ tính','Tối giản'],['Đi làm','Đi học','Dạo phố','Hẹn hò'],'f',{src:'d/9938'}),
+ S0('Giày oxford đen','shoes','da',1,'#121212',['Công sở','Thanh lịch'],['Đi làm','Tiệc tối','Hẹn hò'],'m',{src:'d/9939'}),
+ S0('Sneaker cổ cao đỏ','shoes','cotton',1,'#c62828',['Streetwear','Năng động'],CASUAL,'u',{src:'d/9940'}),
+ S0('Boots cao bồi da lộn','shoes','da',2,'#8a5a35',['Cổ điển','Streetwear'],['Dạo phố','Du lịch','Hẹn hò'],'u',{src:'d/9941'}),
+ S0('Túi kẹp nách đen','acc','da',1,'#151515',['Thanh lịch','Tối giản','Nữ tính'],['Đi làm','Hẹn hò','Tiệc tối','Dạo phố'],'f',{src:'d/9918',tag:'bag'}),
+ S0('Túi tote vải mộc','acc','cotton',1,'#ece7dc',['Tối giản','Streetwear'],['Đi học','Dạo phố','Du lịch','Đi làm'],'u',{src:'d/9925',tag:'bag'}),
+ S0('Túi đeo chéo da nâu','acc','da',1,'#9a5a2c',['Cổ điển','Thanh lịch'],['Đi làm','Dạo phố','Du lịch','Hẹn hò'],'u',{src:'d/9930',tag:'bag'}),
+ S0('Mũ len be','acc','len',2,'#c9a986',['Tối giản','Cổ điển'],['Đi học','Dạo phố','Du lịch'],'u',{src:'d/9922',tag:'cold'}),
+ S0('Khăn len xám','acc','len',2,'#7b7b7d',['Tối giản','Cổ điển','Thanh lịch'],['Đi làm','Đi học','Dạo phố','Du lịch','Hẹn hò'],'u',{src:'d/9926',tag:'cold'}),
+ S0('Khăn lụa be','acc','lua',1,'#d9c3a3',['Thanh lịch','Nữ tính'],['Đi làm','Hẹn hò','Tiệc tối'],'f',{src:'d/9924'}),
+ S0('Mũ lưỡi trai đen','acc','cotton',1,'#141414',['Streetwear','Năng động'],['Dạo phố','Du lịch','Thể thao','Đi học'],'u',{src:'d/9928',tag:'sun'}),
+ S0('Kính râm gọng đen','acc','poly',1,'#141414',['Tối giản','Streetwear','Thanh lịch'],['Dạo phố','Du lịch','Hẹn hò'],'u',{src:'d/9929',tag:'sun'}),
+ S0('Vòng tay bạc','acc','poly',1,'#c9c9cc',['Tối giản','Thanh lịch','Nữ tính'],['Đi làm','Hẹn hò','Tiệc tối'],'f',{src:'d/9927'}),
+ S0('Tai nghe trắng','acc','poly',1,'#eeeeee',['Năng động','Tối giản'],['Đi học','Du lịch','Thể thao'],'u',{src:'d/9931'})
+].map((it,i)=>({id:'seed-'+i,tag:'',long:false,wp:false,fav:false,img:null,spr:null,...it,src:it.src?'img/'+(it.src.includes('/')?it.src:'w/'+it.src)+'.webp':null}));
 
 // ================= state =================
-const KEY='macgi.v4'; // v3: photo-only starter wardrobe, cleaned cutouts
+const KEY='macgi.v5'; // v5: light themes + Drive wardrobe
 const fresh=()=>({items:structuredClone(SEED),outfits:[],history:[],plan:{},prefs:{mode:'m',styles:['Streetwear','Tối giản'],occ:'Dạo phố',city:{name:'Hà Nội',lat:21.0285,lon:105.8542}},pick:{top:null,bottom:null,dress:null,outer:null,shoes:null,acc:[]}});
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch{S=null}
@@ -765,14 +878,33 @@ $('#mw .scrim').onclick=closeModal;$('#mw .x').onclick=closeModal;
 const DOW=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
 function dayLabel(iso){const d=new Date(iso+'T00:00');const t=daysAgo(iso);return (t===0?'Hôm nay':t===-1?'Ngày mai':DOW[d.getDay()])+`, ${d.getDate()}/${d.getMonth()+1}`}
 function order(ids){const o={outer:0,top:1,dress:1,bottom:2,shoes:3,acc:4};return ids.map(byId).filter(Boolean).sort((a,b)=>o[a.cat]-o[b.cat])}
-function bigRail(ids){
-  const its=order(ids),h=its.filter(i=>!['shoes','acc'].includes(i.cat)),f=its.filter(i=>['shoes','acc'].includes(i.cat));
-  return `<div class="bigrail"><div class="bar"></div><div class="hangs">${h.map(i=>`<div class="hg">${pic(i)}</div>`).join('')}</div>
-  <div class="fl">${f.map(i=>pic(i,true)).join('')}</div><div class="caps">${its.map(i=>`<span>${esc(i.name)}</span>`).join('<span>·</span>')}</div></div>`;
+// one outfit stacked the way it is worn: top (with outer layer) above, bottom below, then shoes, then accessories
+function outfitCard(ids,cls=''){
+  const its=ids.map(byId).filter(Boolean),g=c=>its.filter(i=>i.cat===c);
+  const up=[...g('outer'),...g('top')].slice(0,2),dress=g('dress')[0],low=g('bottom')[0],shoe=g('shoes')[0],acc=g('acc').slice(0,3);
+  const row=(k,arr)=>arr.length?`<div class="oc-${k}">${arr.map(i=>pic(i,true)).join('')}</div>`:'';
+  return `<div class="oc ${cls}">${dress?row('dress',[...g('outer').slice(0,1),dress]):row('up',up)+row('low',low?[low]:[])}${row('shoe',shoe?[shoe]:[])}${row('acc',acc)}</div>`;
 }
-function miniRail(ids){
-  const its=order(ids),h=its.filter(i=>!['shoes','acc'].includes(i.cat)),f=its.filter(i=>['shoes','acc'].includes(i.cat));
-  return `<div class="mini"><div class="bar"></div><div class="mh">${h.map(i=>pic(i)).join('')}</div><div class="mf">${f.map(i=>pic(i,true)).join('')}</div></div>`;
+let LAST_SUG=[];
+function sugInfo(){
+  const cur=LAST_SUG[sugIdx];if(!cur)return '';
+  return `<div class="h3">Gợi ý ${sugIdx+1} / ${LAST_SUG.length}</div>
+  <div class="score"><b>${cur.score}</b><span>/ 100 điểm</span><i class="badge ${cur.cls}">${cur.label}</i></div>${meter(cur)}
+  <ul class="reasons">${cur.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+  <div class="actions"><button class="solid" data-act="swear">Mặc hôm nay</button><button class="ghost" data-act="sfav">Lưu</button><button class="ghost" data-act="spick">Sửa trong Chọn đồ</button><button class="ghost" data-act="sroll">Gợi ý khác</button></div>`;
+}
+function layoutCar(){
+  const car=$('#ocar');if(!car)return;
+  const W=car.querySelector('.ocar-it').offsetWidth,off=W*1.16,its=$$('.ocar-it',car),N=its.length;
+  its.forEach(el=>{let d=+el.dataset.i-sugIdx;if(N>2){if(d>N/2)d-=N;if(d<-N/2)d+=N}const ad=Math.abs(d); // wrap so both neighbours always show
+    el.style.transform=`translateX(calc(-50% + ${d*off}px)) rotateY(${d<0?14:d>0?-14:0}deg) scale(${ad?.84:1})`;
+    el.style.opacity=ad>1?0:ad?.72:1;el.style.zIndex=10-ad;el.style.pointerEvents=ad>1?'none':'auto';el.classList.toggle('on',d===0)});
+  const si=$('#sinfo');if(si)si.innerHTML=sugInfo();
+}
+function bindCar(){
+  const car=$('#ocar');if(!car)return;car.classList.add('nt');layoutCar();requestAnimationFrame(()=>requestAnimationFrame(()=>car.classList.remove('nt')));
+  let sx=null;car.addEventListener('pointerdown',e=>{sx=e.clientX});
+  car.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){car.dataset.swiped=1;(dx<0?A.snext:A.sprev)()}});
 }
 function meter(ev){
   const p=v=>clamp(v/14*100,0,100);
@@ -818,36 +950,28 @@ function schedule(ids,occ){
 
 // ================= view: today =================
 function vToday(){
-  const w=WX||fallbackWX(),c=ctxNow(),[cond,emo]=WMO(w.code);
-  const sug=suggest(c,3,sugSeed);sugIdx=Math.min(sugIdx,Math.max(0,sug.length-1));const cur=sug[sugIdx];
+  const w=WX||fallbackWX(),c=ctxNow(),[cond]=WMO(w.code);
+  const sug=suggest(c,5,sugSeed);sugIdx=Math.min(sugIdx,Math.max(0,sug.length-1));LAST_SUG=sug;
   return `${!w.ok&&WX?'<div class="warn">Không tải được thời tiết thật, đang dùng số liệu mẫu. Kiểm tra mạng rồi tìm lại thành phố.</div>':''}
-  <section class="today-hero">
-    <div><h1 class="hl"><span>Hôm nay</span><span>mặc gì?</span></h1>
-    <p class="sub">Gợi ý theo thời tiết ${esc(w.city)}, phong cách của bạn và nơi bạn sắp đến. Đổi chế độ Nam / Nữ ở góc trên.</p></div>
-    <div class="card wx">
-      <div class="t">${Math.round(w.temp)}<sup>°C</sup></div>
-      <div><div class="city"><i class="cdot"></i>${esc(w.city)} · ${new Date().toLocaleDateString('vi',{weekday:'long',day:'numeric',month:'numeric'})}</div><div class="cond">${cond}</div><div class="note">Cảm giác như ${Math.round(w.feels)}°C${SIM.on?` · <b>đang thử ${SIM.feels}°C${SIM.rain?', có mưa':''}</b>`:''}</div></div>
-      <dl><div><dt>Độ ẩm</dt><dd>${Math.round(w.hum)}%</dd></div><div><dt>Gió</dt><dd>${Math.round(w.wind)} km/h</dd></div><div><dt>Mưa</dt><dd>${w.rainP}%</dd></div><div><dt>UV</dt><dd>${Math.round(w.uv)}</dd></div><div><dt>Cao / thấp</dt><dd>${Math.round(w.daily[0]?.tmax??w.temp)}° / ${Math.round(w.daily[0]?.tmin??w.temp)}°</dd></div></dl>
-      <form class="loc" id="locf"><input class="in" name="q" placeholder="Tìm thành phố, ví dụ Đà Lạt" aria-label="Thành phố"><button class="ghost sm" type="submit">Tìm</button><button class="ghost sm" type="button" data-act="geo" title="Dùng vị trí của tôi">Vị trí</button></form>
-      <div class="sim"><label class="chk"><input type="checkbox" data-chg="simon" ${SIM.on?'checked':''}> Thử nhiệt độ</label>
-        <input type="range" min="-5" max="40" value="${SIM.on?SIM.feels:Math.round(w.feels)}" data-inp="simt" aria-label="Nhiệt độ thử" ${SIM.on?'':'disabled'}><b id="simv">${SIM.on?SIM.feels:Math.round(w.feels)}°</b>
-        <label class="chk"><input type="checkbox" data-chg="simr" ${SIM.rain?'checked':''} ${SIM.on?'':'disabled'}> Mưa</label></div>
-    </div>
-  </section>
+  <section class="t-hero"><h1 class="hl">Hôm nay mặc gì?</h1>
+    <p class="sub">Bộ đồ gợi ý theo thời tiết <i class="cdot"></i>${esc(w.city)} ${Math.round(c.feels)}°C, phong cách của bạn và nơi bạn sắp đến.</p></section>
   <section class="ctx">
     <div class="row"><span class="lab">Hoàn cảnh</span><div class="chips">${OCCS.map(o=>`<button class="chip${o===S.prefs.occ?' on':''}" data-act="occ" data-v="${o}">${o}</button>`).join('')}</div></div>
     <div class="row"><span class="lab">Phong cách</span><div class="chips">${STYLES.map(s=>`<button class="chip${S.prefs.styles.includes(s)?' on':''}" data-act="style" data-v="${s}">${s}</button>`).join('')}</div></div>
   </section>
-  <section class="sugg">
-    <div class="card">${cur?bigRail(cur.ids):'<p class="empty">Tủ đồ chưa đủ món để phối. Thêm áo và quần (hoặc váy) trong Tủ đồ.</p>'}</div>
-    <div class="card">${cur?`<div class="h3">Gợi ý ${sugIdx+1} / ${sug.length}</div>
-      <div class="score"><b>${cur.score}</b><span>/ 100 điểm</span> <i class="badge ${cur.cls}" style="margin-left:auto">${cur.label}</i></div>
-      ${meter(cur)}<ul class="reasons">${cur.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
-      <div class="actions"><button class="solid" data-act="swear">Mặc hôm nay</button><button class="ghost" data-act="sfav">Lưu</button><button class="ghost" data-act="spick">Sửa trong Chọn đồ</button><button class="ghost" data-act="sroll">Bộ khác</button></div>
-      <div class="alts">${sug.map((o,i)=>`<button class="alt${i===sugIdx?' on':''}" data-act="salt" data-i="${i}">${miniRail(o.ids)}<div class="s">${o.score} điểm</div></button>`).join('')}</div>`:''}
+  <section class="t-main">${sug.length?`<div class="ocar" id="ocar">${sug.map((o,i)=>`<div class="ocar-it" data-i="${i}" data-act="salt" role="button" tabindex="0" aria-label="Bộ gợi ý ${i+1}">${outfitCard(o.ids,'lg')}</div>`).join('')}
+      <button class="ocar-arr prev" data-act="sprev" aria-label="Bộ trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5 8 12l7 7"/></svg></button><button class="ocar-arr next" data-act="snext" aria-label="Bộ tiếp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="sinfo" id="sinfo"></div>`:'<p class="empty" style="text-align:center">Tủ đồ chưa đủ món để phối. Thêm áo và quần (hoặc váy) trong Tủ đồ.</p>'}</section>
+  <section class="t-more">
+    <div class="card wx compact">
+      <div class="t">${Math.round(w.temp)}<sup>°C</sup></div>
+      <div><div class="city"><i class="cdot"></i>${esc(w.city)}</div><div class="cond">${cond}</div><div class="note">Cảm giác ${Math.round(w.feels)}°C${SIM.on?` · <b>thử ${SIM.feels}°C${SIM.rain?', mưa':''}</b>`:''}</div></div>
+      <dl><div><dt>Độ ẩm</dt><dd>${Math.round(w.hum)}%</dd></div><div><dt>Gió</dt><dd>${Math.round(w.wind)} km/h</dd></div><div><dt>Mưa</dt><dd>${w.rainP}%</dd></div><div><dt>UV</dt><dd>${Math.round(w.uv)}</dd></div><div><dt>Cao</dt><dd>${Math.round(w.daily[0]?.tmax??w.temp)}°</dd></div><div><dt>Thấp</dt><dd>${Math.round(w.daily[0]?.tmin??w.temp)}°</dd></div></dl>
+      <form class="loc" id="locf"><input class="in" name="q" placeholder="Tìm thành phố" aria-label="Thành phố"><button class="ghost sm" type="submit">Tìm</button><button class="ghost sm" type="button" data-act="geo" title="Dùng vị trí của tôi">Vị trí</button></form>
+      <div class="sim"><label class="chk"><input type="checkbox" data-chg="simon" ${SIM.on?'checked':''}> Thử nhiệt độ</label>
+        <input type="range" min="-5" max="40" value="${SIM.on?SIM.feels:Math.round(w.feels)}" data-inp="simt" aria-label="Nhiệt độ thử" ${SIM.on?'':'disabled'}><b id="simv">${SIM.on?SIM.feels:Math.round(w.feels)}°</b>
+        <label class="chk"><input type="checkbox" data-chg="simr" ${SIM.rain?'checked':''} ${SIM.on?'':'disabled'}> Mưa</label></div>
     </div>
-  </section>
-  <section class="two">
     <div class="card"><div class="h3">Lời khuyên thời tiết</div><ul class="advice">${advice().map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
     <div class="card"><div class="h3">7 ngày tới · bấm để lên kế hoạch</div><div class="week">${w.daily.map(d=>{const [cn,e]=WMO(d.code);
       return `<a class="day" href="#planner" title="${cn}"><div class="d">${daysAgo(d.date)===0?'Nay':DOW[new Date(d.date+'T00:00').getDay()].replace('Thứ ','T').replace('Chủ nhật','CN')}</div><div class="e">${e}</div><b>${Math.round(d.tmax)}°</b> <span class="note">${Math.round(d.tmin)}°</span><div class="r">Mưa ${d.rain}%</div></a>`}).join('')}</div></div>
@@ -856,9 +980,11 @@ function vToday(){
 const A={};
 A.occ=b=>{S.prefs.occ=b.dataset.v;sugIdx=0;save();render()};
 A.style=b=>{const s=b.dataset.v,a=S.prefs.styles;S.prefs.styles=a.includes(s)?a.filter(x=>x!==s):[...a,s];sugIdx=0;save();render()};
-A.salt=b=>{sugIdx=+b.dataset.i;render()};
+A.salt=b=>{const car=$('#ocar');if(car&&car.dataset.swiped){delete car.dataset.swiped;return}const i=+b.dataset.i;if(i!==sugIdx){sugIdx=i;layoutCar()}};
+A.sprev=()=>{const n=LAST_SUG.length;if(n){sugIdx=(sugIdx-1+n)%n;layoutCar()}};
+A.snext=()=>{const n=LAST_SUG.length;if(n){sugIdx=(sugIdx+1)%n;layoutCar()}};
 A.sroll=()=>{sugSeed++;sugIdx=0;render()};
-const curSug=()=>suggest(ctxNow(),3,sugSeed)[sugIdx];
+const curSug=()=>LAST_SUG[sugIdx];
 A.swear=()=>{const s=curSug();if(s){wear(s.ids);render()}};
 A.sfav=()=>{const s=curSug();if(s)saveOutfit(s.ids)};
 A.spick=()=>{const s=curSug();if(s){loadPick(s.ids);location.hash='#picker'}};
@@ -894,7 +1020,7 @@ function vPicker(){
 function pkSide(){
   const ids=pickIds(),ev=evalOutfit(ids,ctxNow());
   return `<div class="h3">Bộ đồ đang phối</div>${PK.target?`<p class="warn">Đang phối cho ${dayLabel(PK.target).toLowerCase()} · <button class="link" data-act="pnotarget">huỷ</button></p>`:''}
-  ${ids.length?miniRail(ids):'<p class="empty">Chưa chọn món nào. Vuốt qua từng món và bấm “Chọn”.</p>'}
+  ${ids.length?outfitCard(ids,'sm'):'<p class="empty">Chưa chọn món nào. Vuốt qua từng món và bấm “Chọn”.</p>'}
   <ul class="slots">${CATS.map(c=>{const v=c.k==='acc'?S.pick.acc.map(byId).filter(Boolean):[byId(S.pick[c.k])].filter(Boolean);
     return `<li><span>${c.n}</span><b>${v.length?v.map(i=>esc(i.name)).join(', '):'—'}</b>${v.length?`<button data-act="punpick" data-c="${c.k}" aria-label="Bỏ ${c.n}">×</button>`:'<button disabled></button>'}</li>`}).join('')}</ul>
   ${ids.length?`<div class="score"><b>${ev.score}</b><span>/ 100</span><i class="badge ${ev.cls}" style="margin-left:auto">${ev.label}</i></div>${meter(ev)}<ul class="reasons">${ev.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}
@@ -905,12 +1031,12 @@ function pkSide(){
 function isChosen(it){return it.cat==='acc'?S.pick.acc.includes(it.id):S.pick[it.cat]===it.id}
 function layoutLane(){
   const lane=$('#lane');if(!lane)return;
-  const its=laneItems(),idx=PK.idx[PK.cat]=clamp(PK.idx[PK.cat]||0,0,its.length-1),narrow=innerWidth<760,SL=narrow?96:150,GAP=narrow?80:120; // neighbours shrink to .62 so rotated boxes never touch
+  const its=laneItems(),idx=PK.idx[PK.cat]=clamp(PK.idx[PK.cat]||0,0,its.length-1),narrow=innerWidth<760,SL=narrow?150:230,GAP=0; // even spacing; neighbours shrink to .72 so boxes never touch
   $$('.it',lane).forEach(el=>{
     const i=+el.dataset.i,d=i-idx,it=its[i];
     el.style.left=`calc(50% + ${d*SL+Math.sign(d)*GAP}px)`;
-    el.style.setProperty('--ry',d===0?'0deg':d<0?'50deg':'-50deg');
-    el.style.setProperty('--sc',d===0?1:.62);
+    el.style.setProperty('--ry','0deg');
+    el.style.setProperty('--sc',d===0?1:.72);
     el.style.zIndex=100-Math.abs(d);
     el.classList.toggle('face',d===0);el.classList.toggle('far',Math.abs(d)>6);
     el.classList.toggle('chosen',isChosen(it));el.classList.toggle('skip',PK.skip.has(it.id)&&d!==0);
@@ -1048,7 +1174,7 @@ function vPlanner(){
     return `<div class="card dcard${daysAgo(d.date)===0?' today':''}">
       <div class="dhead"><div><b>${dayLabel(d.date)}</b><div class="note">${cn} · Mưa ${d.rain}%</div></div><div class="f"><em>${e}</em>${Math.round(d.tmin)}–${Math.round(d.tmax)}°C</div></div>
       <select class="in" data-chg="pocc" data-d="${d.date}" aria-label="Hoàn cảnh">${OCCS.map(o=>`<option${o===occ?' selected':''}>${o}</option>`).join('')}</select>
-      <div class="dslot${p?' full':''}">${p?`${miniRail(p.items)}<div class="row" style="justify-content:space-between;margin-top:8px"><i class="badge ${ev.cls}">${ev.label} · ${ev.score}đ</i>${p.worn?'<span class="worn">Đã mặc</span>':''}</div>`:'<p class="empty" style="text-align:center">Chưa có bộ nào</p>'}</div>
+      <div class="dslot${p?' full':''}">${p?`${outfitCard(p.items,'sm')}<div class="row" style="justify-content:space-between;margin-top:8px"><i class="badge ${ev.cls}">${ev.label} · ${ev.score}đ</i>${p.worn?'<span class="worn">Đã mặc</span>':''}</div>`:'<p class="empty" style="text-align:center">Chưa có bộ nào</p>'}</div>
       <div class="row"><button class="ghost sm" data-act="dauto" data-d="${d.date}">Tự gợi ý</button><button class="ghost sm" data-act="dsaved" data-d="${d.date}">Từ đã lưu</button><button class="ghost sm" data-act="dedit" data-d="${d.date}">Phối tay</button>
       ${p?`<button class="link" data-act="dclear" data-d="${d.date}">Xoá</button>${past&&!p.worn?`<button class="solid sm" data-act="dworn" data-d="${d.date}">Đã mặc</button>`:''}`:''}</div>
     </div>`}).join('')}</div>`;
@@ -1059,7 +1185,7 @@ A.dauto=b=>{const d=b.dataset.d,occ=S.plan[d]?.occ||S.prefs.occ;const used=Objec
 A.dsaved=b=>{const d=b.dataset.d;
   if(!S.outfits.length){toast('Chưa có bộ đồ yêu thích nào. Hãy lưu một bộ trước.');return}
   openModal(`<h2 class="h2">Chọn bộ cho ${dayLabel(d).toLowerCase()}</h2><div class="plist">${S.outfits.map(o=>{const ev=evalOutfit(o.items,ctxDay(d,o.occ));
-    return `<button data-o="${o.id}">${miniRail(o.items)}<span><b>${esc(o.name)}</b><br><span class="note">${esc(o.occ)} · </span><i class="badge ${ev.cls}">${ev.label} · ${ev.score}đ</i></span></button>`}).join('')}</div>`,
+    return `<button data-o="${o.id}">${outfitCard(o.items,'sm')}<span><b>${esc(o.name)}</b><br><span class="note">${esc(o.occ)} · </span><i class="badge ${ev.cls}">${ev.label} · ${ev.score}đ</i></span></button>`}).join('')}</div>`,
   m=>$$('[data-o]',m).forEach(x=>x.onclick=()=>{const o=S.outfits.find(o=>o.id===x.dataset.o);S.plan[d]={items:[...o.items],occ:S.plan[d]?.occ||o.occ,worn:false};save();closeModal();render()}))};
 A.dedit=b=>{const d=b.dataset.d;PK.target=d;loadPick(S.plan[d]?.items||[]);location.hash='#picker'};
 A.dclear=b=>{S.plan[b.dataset.d].items=[];S.plan[b.dataset.d].worn=false;save();render()};
@@ -1070,7 +1196,7 @@ function vSaved(){
   const c=ctxNow();
   return `<h2 class="h2">Bộ đồ yêu thích <small>${S.outfits.length}</small></h2>
   <div class="ogrid">${S.outfits.length?S.outfits.map(o=>{const ev=evalOutfit(o.items,{...c,occ:o.occ});
-    return `<div class="card ocard">${miniRail(o.items)}<input class="in" value="${esc(o.name)}" data-chg="oname" data-o="${o.id}" aria-label="Tên bộ đồ" maxlength="50">
+    return `<div class="card ocard">${outfitCard(o.items,'sm')}<input class="in" value="${esc(o.name)}" data-chg="oname" data-o="${o.id}" aria-label="Tên bộ đồ" maxlength="50">
     <div class="row" style="justify-content:space-between"><span class="note">${esc(o.occ)} · hôm nay</span><i class="badge ${ev.cls}">${ev.label} · ${ev.score}đ</i></div>
     <div class="row" style="margin-top:12px"><button class="solid sm" data-act="owear" data-o="${o.id}">Mặc hôm nay</button><button class="ghost sm" data-act="ouse" data-o="${o.id}">Dùng lại</button><button class="ghost sm" data-act="osched" data-o="${o.id}">Lên lịch</button><button class="link" data-act="odel" data-o="${o.id}">Xoá</button></div></div>`}).join('')
     :'<p class="empty">Chưa lưu bộ nào. Bấm Lưu ở trang Hôm nay hoặc Chọn đồ.</p>'}</div>
@@ -1138,7 +1264,7 @@ function vAbout(){
       <h1 class="ab-title">${ln('Mặc đẹp')}${ln('<em>đúng trời</em>,',.12)}${ln('đúng chỗ.',.24)}</h1>
       <p class="ab-lead" data-rv style="--d:.45s">Mặc Gì là trợ lý chọn trang phục: đọc thời tiết nơi bạn ở, hiểu tủ đồ và phong cách của bạn, rồi gợi ý một bộ đồ hợp với nơi bạn sắp đến, chỉ trong vài giây.</p>
       <div class="ab-ctas" data-rv style="--d:.6s"><a class="solid" href="#today">Dùng thử ngay</a><button class="ghost" data-act="go" data-to="ab-features">Xem tính năng</button></div></div>
-    <div class="ab-prev" data-rv="fade" style="--d:.5s">${best?`<div class="card"><div class="cap"><b>Gợi ý hôm nay</b><span class="note"><i class="cdot"></i>${esc(w.city)} · ${Math.round(ctxNow().feels)}°C</span></div>${bigRail(best.ids)}</div>`:''}</div>
+    <div class="ab-prev" data-rv="fade" style="--d:.5s">${best?`<div class="card"><div class="cap"><b>Gợi ý hôm nay</b><span class="note"><i class="cdot"></i>${esc(w.city)} · ${Math.round(ctxNow().feels)}°C</span></div>${outfitCard(best.ids,'lg')}</div>`:''}</div>
   </section>
   <section class="ab-marq" aria-label="${words.join(', ')}"><div class="tr">${[0,1].map(()=>words.map(t=>`<span>${t}</span><i>•</i>`).join('')).join('')}</div></section>
   <section class="ab-stats">
@@ -1219,7 +1345,7 @@ addEventListener('resize',()=>cur==='about'&&fitPhones());
 // ================= reveal on enter, hide again on leave =================
 // masked lines sit translated outside their clipping .ln wrapper, so we watch the wrapper and flip the line
 const io=new IntersectionObserver(es=>es.forEach(e=>{(e.target.matches('.ln')?e.target.firstElementChild:e.target).classList.toggle('is-in',e.isIntersecting);if(e.isIntersecting)e.target.querySelectorAll('[data-count]').forEach(countUp)}),{rootMargin:'-6% 0px -8% 0px',threshold:.08});
-const AUTO_RV=['.today-hero>*','.ctx','.sugg>*','.two>*','.wtop','main>.chips','.picker>aside','.picker>div>.row','.days>*','.ogrid>*','.hist>*','main>.h2','main>.sub','.grid>*'];
+const AUTO_RV=['.t-hero>*','.ctx','.t-main','.t-more>*','.wtop','main>.chips','.picker>aside','.picker>div>.row','.days>*','.ogrid>*','.hist>*','main>.h2','main>.sub','.grid>*'];
 function revealSetup(fresh){
   // only a route change animates sections in; re-renders after a click keep what is on screen visible
   if(fresh&&!['about','privacy','terms'].includes(cur))$$(AUTO_RV.join(','),view).forEach(el=>{if(el.hasAttribute('data-rv'))return;const sib=[...el.parentElement.children];
@@ -1233,7 +1359,7 @@ function revealSetup(fresh){
 // ================= router + events =================
 const VIEWS={today:vToday,picker:vPicker,wardrobe:vWardrobe,planner:vPlanner,saved:vSaved,about:vAbout,privacy:vPrivacy,terms:vTerms};
 let cur='today';
-function render(fresh=false){view.innerHTML=VIEWS[cur]();if(cur==='picker')bindLane();ticker();revealSetup(fresh)}
+function render(fresh=false){view.innerHTML=VIEWS[cur]();if(cur==='picker')bindLane();if(cur==='today')bindCar();ticker();revealSetup(fresh)}
 function route(){const v=location.hash.slice(1);cur=VIEWS[v]?v:'today';$$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur));scrollTo(0,0);render(true)}
 addEventListener('hashchange',route);
 view.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;if(b.dataset.act==='wfav')e.stopPropagation();A[b.dataset.act]?.(b,e)});
