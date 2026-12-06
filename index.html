@@ -579,6 +579,27 @@ main>.chips{justify-content:center}
   .ocar-arr.prev{left:2px}.ocar-arr.next{right:2px}
   .sinfo .reasons{grid-template-columns:1fr}
 }
+
+/* ===== try-on + lookbook ===== */
+.modal:has(.fit){width:min(900px,94vw)}
+.fit{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:30px;margin-top:16px;align-items:start}
+.fit-stage{position:relative;aspect-ratio:3/4;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.fit-stage .fig{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.85}
+.fit-stage .lay{position:absolute;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.16))}
+.fit-stage.atl{background:#e6e5e3}
+.fit-stage.atl img{width:100%;height:100%;object-fit:cover}
+.fit-side ul{list-style:none;border-top:1px solid var(--line)}
+.fit-side li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fit-side li span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.fit-side li b{font-weight:500;text-align:right}
+.fit-side .chips .chip{cursor:default}
+.lb-f{justify-content:center;margin-top:14px}
+.lb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:26px}
+.lb-it{aspect-ratio:2/3;border-radius:16px;overflow:hidden;background:#e6e5e3;transition:transform .25s var(--ease),box-shadow .25s}
+.lb-it:hover{transform:translateY(-3px);box-shadow:0 12px 24px var(--shadow)}
+.lb-it img{width:100%;height:100%;object-fit:cover;display:block}
+.sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+@media (max-width:760px){.fit{grid-template-columns:1fr}.lb-grid{grid-template-columns:repeat(2,1fr);gap:10px}.lb-f{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px;scrollbar-width:none}.lb-f::-webkit-scrollbar{display:none}.tabs a{padding:8px 3px;font-size:10px}}
 </style>
 </head>
 <body>
@@ -588,6 +609,7 @@ main>.chips{justify-content:center}
     <a href="#today" data-v="today">Hôm nay</a>
     <a href="#picker" data-v="picker">Chọn đồ</a>
     <a href="#wardrobe" data-v="wardrobe">Tủ đồ</a>
+    <a href="#lookbook" data-v="lookbook"><span class="long">Kho phối</span><span class="short">Kho</span></a>
     <a href="#planner" data-v="planner">Kế hoạch</a>
     <a href="#saved" data-v="saved">Đã lưu</a>
     <a href="#about" data-v="about"><span class="long">Về chúng tôi</span><span class="short">Nhóm</span></a>
@@ -893,7 +915,7 @@ function sugInfo(){
   return `<div class="h3">Gợi ý ${sugIdx+1} / ${LAST_SUG.length}</div>
   <div class="score"><b>${cur.score}</b><span>/ 100 điểm</span><i class="badge ${cur.cls}">${cur.label}</i></div>${meter(cur)}
   <ul class="reasons">${cur.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
-  <div class="actions"><button class="solid" data-act="swear">Mặc hôm nay</button><button class="ghost" data-act="sfav">Lưu</button><button class="ghost" data-act="spick">Sửa trong Chọn đồ</button><button class="ghost" data-act="sroll">Gợi ý khác</button></div>`;
+  <div class="actions"><button class="solid" data-act="stry">Thử đồ</button><button class="ghost" data-act="swear">Mặc hôm nay</button><button class="ghost" data-act="sfav">Lưu</button><button class="ghost" data-act="spick">Sửa trong Chọn đồ</button><button class="ghost" data-act="sroll">Gợi ý khác</button></div>`;
 }
 function layoutCar(){
   const car=$('#ocar');if(!car)return;
@@ -982,7 +1004,7 @@ function vToday(){
 const A={};
 A.occ=b=>{S.prefs.occ=b.dataset.v;sugIdx=0;save();render()};
 A.style=b=>{const s=b.dataset.v,a=S.prefs.styles;S.prefs.styles=a.includes(s)?a.filter(x=>x!==s):[...a,s];sugIdx=0;save();render()};
-A.salt=b=>{const car=$('#ocar');if(car&&car.dataset.swiped){delete car.dataset.swiped;return}const i=+b.dataset.i;if(i!==sugIdx){sugIdx=i;layoutCar()}};
+A.salt=b=>{const car=$('#ocar');if(car&&car.dataset.swiped){delete car.dataset.swiped;return}const i=+b.dataset.i;if(i!==sugIdx){sugIdx=i;layoutCar()}else A.stry()};
 A.sprev=()=>{const n=LAST_SUG.length;if(n){sugIdx=(sugIdx-1+n)%n;layoutCar()}};
 A.snext=()=>{const n=LAST_SUG.length;if(n){sugIdx=(sugIdx+1)%n;layoutCar()}};
 A.sroll=()=>{sugSeed++;sugIdx=0;render()};
@@ -1028,7 +1050,7 @@ function pkSide(){
   ${ids.length?`<div class="score"><b>${ev.score}</b><span>/ 100</span><i class="badge ${ev.cls}" style="margin-left:auto">${ev.label}</i></div>${meter(ev)}<ul class="reasons">${ev.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}
   <div class="actions"><button class="ghost" data-act="pauto">Gợi ý nhanh</button><button class="ghost" data-act="pclear" ${ids.length?'':'disabled'}>Xoá hết</button>
   <button class="ghost" data-act="pfav" ${ids.length?'':'disabled'}>Lưu</button><button class="ghost" data-act="psched" ${ids.length?'':'disabled'}>${PK.target?'Gán cho ngày':'Lên lịch'}</button>
-  <button class="solid" style="grid-column:1/-1" data-act="pwear" ${ids.length?'':'disabled'}>Mặc hôm nay</button></div>`;
+  <button class="solid" data-act="ptry" ${ids.length?'':'disabled'}>Thử đồ</button><button class="solid" data-act="pwear" ${ids.length?'':'disabled'}>Mặc hôm nay</button></div>`;
 }
 function isChosen(it){return it.cat==='acc'?S.pick.acc.includes(it.id):S.pick[it.cat]===it.id}
 function layoutLane(){
@@ -1200,7 +1222,7 @@ function vSaved(){
   <div class="ogrid">${S.outfits.length?S.outfits.map(o=>{const ev=evalOutfit(o.items,{...c,occ:o.occ});
     return `<div class="card ocard">${outfitCard(o.items,'sm')}<input class="in" value="${esc(o.name)}" data-chg="oname" data-o="${o.id}" aria-label="Tên bộ đồ" maxlength="50">
     <div class="row" style="justify-content:space-between"><span class="note">${esc(o.occ)} · hôm nay</span><i class="badge ${ev.cls}">${ev.label} · ${ev.score}đ</i></div>
-    <div class="row" style="margin-top:12px"><button class="solid sm" data-act="owear" data-o="${o.id}">Mặc hôm nay</button><button class="ghost sm" data-act="ouse" data-o="${o.id}">Dùng lại</button><button class="ghost sm" data-act="osched" data-o="${o.id}">Lên lịch</button><button class="link" data-act="odel" data-o="${o.id}">Xoá</button></div></div>`}).join('')
+    <div class="row" style="margin-top:12px"><button class="solid sm" data-act="otry" data-o="${o.id}">Thử đồ</button><button class="ghost sm" data-act="owear" data-o="${o.id}">Mặc hôm nay</button><button class="ghost sm" data-act="ouse" data-o="${o.id}">Dùng lại</button><button class="ghost sm" data-act="osched" data-o="${o.id}">Lên lịch</button><button class="link" data-act="odel" data-o="${o.id}">Xoá</button></div></div>`}).join('')
     :'<p class="empty">Chưa lưu bộ nào. Bấm Lưu ở trang Hôm nay hoặc Chọn đồ.</p>'}</div>
   <h2 class="h2">Lịch sử phối đồ <small>${S.history.length} lần</small></h2>
   <div class="hist">${S.history.length?S.history.slice(0,60).map(h=>{const [cn,e]=WMO(h.code);
@@ -1358,8 +1380,65 @@ function revealSetup(fresh){
   fitPhones();
 }
 
+
+// ================= try-on: put an outfit on a figure =================
+const ATLAS='https://hruiccc.github.io/RuiC-PoseAtlas/';
+const FIG_F=ATLAS+'img/full_single_P022_front.png'; // pose P022 (front, arms down), 900x1200
+const FIG_M=`<svg class="fig" viewBox="0 0 900 1200" aria-hidden="true"><g fill="#fff" stroke="#2b2b2b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="450" cy="98" rx="60" ry="76"/><path d="M420 168v44h60v-44"/><path d="M296 236Q450 204 604 236L590 420Q578 500 566 562H334Q322 500 310 420Z"/><path d="M300 240Q252 256 246 340L226 598H262L286 346Q292 304 314 292Z"/><path d="M600 240Q648 256 654 340L674 598H638L614 346Q608 304 586 292Z"/><ellipse cx="244" cy="626" rx="24" ry="32"/><ellipse cx="656" cy="626" rx="24" ry="32"/><path d="M336 560L326 768L334 1012H380L400 772L446 578Z"/><path d="M564 560L574 768L566 1012H520L500 772L454 578Z"/><circle cx="358" cy="770" r="26"/><circle cx="542" cy="770" r="26"/><path d="M322 1010H386L392 1118Q350 1140 296 1124Z"/><path d="M578 1010H514L508 1118Q550 1140 604 1124Z"/><path d="M450 236V560M380 420H520" stroke="#bbb" stroke-width="3" fill="none"/></g></svg>`;
+// boxes in % of the 3:4 stage [left, top, width, height], matched to the figure's shoulders, hips, knees and feet
+const FIT={top:[21,16.5,58,34],outer:[18,15,64,52],dress:[22,15.5,56,68],bottom:[27,33.5,46,60],shoes:[25,82.5,50,16]};
+const ACC_FIT=[[/^(mũ|tai nghe)/i,[35,0.5,30,15],'50% 100%'],[/^kính/i,[39,8,22,7],'50% 50%'],[/^khăn/i,[35,13.5,30,24],'50% 0%'],[/^vòng/i,[64,45,12,8],'50% 50%']];
+function srcOf(it){return it.img||it.src||(it.spr&&SPR[it.spr])||''}
+function tryOn(ids){
+  const its=ids.map(byId).filter(i=>i&&srcOf(i)),g=c=>its.filter(i=>i.cat===c);
+  const lay=(it,b,pos='50% 0%')=>`<img class="lay" src="${srcOf(it)}" alt="${esc(it.name)}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%;object-position:${pos}">`;
+  const acc=g('acc').map(it=>{const m=ACC_FIT.find(([re])=>re.test(it.name));return m?lay(it,m[1],m[2]):lay(it,[62,36,26,22],'50% 50%')});
+  const layers=[...g('bottom').slice(0,1).map(i=>lay(i,FIT.bottom)),...g('shoes').slice(0,1).map(i=>lay(i,FIT.shoes,'50% 100%')),
+    ...g('dress').slice(0,1).map(i=>lay(i,FIT.dress)),...g('top').slice(0,1).map(i=>lay(i,FIT.top)),...g('outer').slice(0,1).map(i=>lay(i,FIT.outer)),...acc].join('');
+  const male=S.prefs.mode==='m';
+  openModal(`<h2 class="h2">Thử đồ</h2><div class="fit">
+    <div class="fit-stage">${male?FIG_M:`<img class="fig" src="${FIG_F}" alt="" referrerpolicy="no-referrer">`}${layers}</div>
+    <div class="fit-side"><div class="h3">Bộ đồ đang thử</div><ul>${order(ids).map(i=>`<li><span>${CATN[i.cat]}</span><b>${esc(i.name)}</b></li>`).join('')}</ul>
+    <p class="note" style="margin-top:16px">Hình người: ${male?'ma-nơ-canh nam vẽ theo cùng tỉ lệ':'dáng P022 từ <a href="https://github.com/HRuiCcc/RuiC-PoseAtlas" target="_blank" rel="noopener">RuiC-PoseAtlas</a>'}. Quần áo được đặt theo vị trí vai, hông và bàn chân nên chỉ mang tính minh hoạ.</p></div></div>`);
+}
+
+// ================= lookbook: outfits from RuiC-PoseAtlas, loaded from the author's site =================
+const LB_SEASON={spring:'Xuân',summer:'Hạ',autumn:'Thu',winter:'Đông',party:'Tiệc'};
+const LB_COLOR={black:['Đen','#1a1a1a'],white:['Trắng','#f7f7f5'],ivory:['Ngà','#efe8d8'],cream:['Kem','#f1e4c8'],beige:['Be','#d9c3a2'],brown:['Nâu','#7a4e33'],grey:['Xám','#9a9a9a'],red:['Đỏ','#c0302b'],burgundy:['Đỏ đô','#7a1f2b'],pink:['Hồng','#efb3c1'],lavender:['Oải hương','#c8b8e6'],purple:['Tím','#7a4fa0'],blue:['Xanh dương','#4f7fc4'],navy:['Xanh navy','#1f2d55'],mint:['Bạc hà','#b5e3cf'],green:['Xanh lá','#4c8a4a'],olive:['Ô liu','#7b7a3f'],khaki:['Kaki','#b9a16f'],yellow:['Vàng','#f1cf4a'],orange:['Cam','#e7863a'],gold:['Vàng kim','#c9a442'],silver:['Bạc','#c7c9cc']};
+const LB_TAG={knit:'len đan',denim:'denim',skirt:'chân váy',coat:'áo khoác',socks:'tất',sneakers:'sneaker',boots:'bốt',bag:'túi',dress:'váy',shirt:'sơ mi',blouse:'blouse',cardigan:'cardigan',jacket:'áo khoác',pants:'quần dài',jeans:'quần jean',shorts:'quần short',hat:'mũ',beret:'mũ nồi',scarf:'khăn',heels:'cao gót',loafers:'giày lười',sandals:'sandal',vest:'áo gile',sweater:'áo len',mini:'ngắn',midi:'midi',maxi:'dài',frill:'bèo',ribbon:'nơ',lace:'ren',leather:'da',pleated:'xếp ly',trench:'trench',tie:'cà vạt',belt:'thắt lưng',gloves:'găng tay',earrings:'khuyên tai',necklace:'vòng cổ',tights:'tất da',hoodie:'hoodie',puffer:'áo phao',tweed:'vải tweed',check:'kẻ caro',stripe:'kẻ sọc',floral:'hoa'};
+const LB_HIDE=new Set(['lingerie','sexy','swimwear']); // not suitable for a class project
+let ATL=null;const LB={cat:'all',color:'all',n:36};
+async function loadAtlas(){
+  const r=await fetch(ATLAS+'data/costumes.json');if(!r.ok)throw new Error(r.status);const d=await r.json();
+  ATL={items:d.costumes.filter(c=>!LB_HIDE.has(c.cat)&&!['inner','swim'].includes(c.group))};
+}
+function vLookbook(){
+  if(!ATL){loadAtlas().catch(()=>{ATL={err:true}}).then(()=>{if(cur==='lookbook')render(true)});return '<p class="empty" style="text-align:center;padding:80px 0">Đang tải kho trang phục…</p>'}
+  if(ATL.err)return '<p class="empty" style="text-align:center;padding:80px 0">Không tải được kho trang phục. Kiểm tra kết nối mạng rồi thử lại.</p>';
+  const list=ATL.items.filter(c=>(LB.cat==='all'||c.cat===LB.cat)&&(LB.color==='all'||c.color===LB.color));
+  const colors=[...new Set(ATL.items.map(c=>c.color))].filter(c=>LB_COLOR[c]);
+  return `<h2 class="h2">Kho phối đồ <small>${list.length} bộ</small></h2>
+  <p class="sub">Những bộ trang phục phối sẵn theo mùa. Bấm vào một bộ để xem nhân vật mặc bộ đó.${S.prefs.mode==='m'?' Kho hiện chỉ có trang phục nữ.':''}</p>
+  <div class="chips lb-f"><button class="chip${LB.cat==='all'?' on':''}" data-act="lbcat" data-v="all">Tất cả</button>${Object.entries(LB_SEASON).map(([k,n])=>`<button class="chip${LB.cat===k?' on':''}" data-act="lbcat" data-v="${k}">${n}</button>`).join('')}</div>
+  <div class="chips lb-f"><button class="chip${LB.color==='all'?' on':''}" data-act="lbcol" data-v="all">Mọi màu</button>${colors.map(k=>`<button class="chip${LB.color===k?' on':''}" data-act="lbcol" data-v="${k}"><i class="sw" style="background:${LB_COLOR[k][1]}"></i>${LB_COLOR[k][0]}</button>`).join('')}</div>
+  <div class="lb-grid">${list.slice(0,LB.n).map(c=>`<button class="lb-it" data-act="lbopen" data-id="${esc(c.id)}" aria-label="Bộ ${LB_SEASON[c.cat]||''} màu ${LB_COLOR[c.color]?.[0]||c.color}"><img src="${ATLAS+c.thumb}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></button>`).join('')}</div>
+  ${list.length>LB.n?`<div style="text-align:center;margin-top:26px"><button class="ghost" data-act="lbmore">Xem thêm</button></div>`:''}
+  <p class="note" style="text-align:center;margin-top:30px">Ảnh trang phục và dáng người lấy trực tiếp từ <a href="https://github.com/HRuiCcc/RuiC-PoseAtlas" target="_blank" rel="noopener">RuiC-PoseAtlas</a> (dữ liệu COSTUME-DB-01 / POSE-DB-01 của giaaibusi), chỉ dùng cho bài tập trên lớp.</p>`;
+}
+A.lbcat=b=>{LB.cat=b.dataset.v;LB.n=36;render()};
+A.lbcol=b=>{LB.color=b.dataset.v;LB.n=36;render()};
+A.lbmore=()=>{const y=scrollY;LB.n+=36;render();scrollTo(0,y)};
+A.lbopen=b=>{const c=ATL.items.find(x=>x.id===b.dataset.id);if(!c)return;
+  openModal(`<h2 class="h2">Thử đồ</h2><div class="fit"><div class="fit-stage atl"><img src="${ATLAS+c.image}" alt="" referrerpolicy="no-referrer"></div>
+  <div class="fit-side"><div class="h3">Bộ ${LB_SEASON[c.cat]||''} · ${LB_COLOR[c.color]?.[0]||c.color}</div>
+  <div class="chips" style="margin-top:6px">${c.tags.filter(t=>!LB_COLOR[t]).map(t=>`<span class="chip">${esc(LB_TAG[t]||t)}</span>`).join('')}</div>
+  <p class="note" style="margin-top:16px">Mã ${esc(c.id)} · ảnh dạng ma-nơ-canh vô hình từ RuiC-PoseAtlas.</p></div></div>`)};
+A.stry=()=>{const s=curSug();if(s)tryOn(s.ids)};
+A.ptry=()=>{const ids=pickIds();if(ids.length)tryOn(ids)};
+A.otry=b=>tryOn(O(b).items);
+
 // ================= router + events =================
-const VIEWS={today:vToday,picker:vPicker,wardrobe:vWardrobe,planner:vPlanner,saved:vSaved,about:vAbout,privacy:vPrivacy,terms:vTerms};
+const VIEWS={today:vToday,picker:vPicker,wardrobe:vWardrobe,lookbook:vLookbook,planner:vPlanner,saved:vSaved,about:vAbout,privacy:vPrivacy,terms:vTerms};
 let cur='today';
 function render(fresh=false){view.innerHTML=VIEWS[cur]();if(cur==='picker')bindLane();if(cur==='today')bindCar();ticker();revealSetup(fresh)}
 function route(){const v=location.hash.slice(1);cur=VIEWS[v]?v:'today';$$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur));scrollTo(0,0);render(true)}
