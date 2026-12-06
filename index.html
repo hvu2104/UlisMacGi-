@@ -533,7 +533,7 @@ main>.chips{justify-content:center}
 .ctx .lab{min-width:0}
 .ctx .chips{justify-content:center}
 .oc{display:flex;flex-direction:column;gap:12px;padding:18px 16px;border:1px solid var(--line2);border-radius:26px;background:var(--card);box-shadow:0 14px 30px var(--shadow)}
-.oc>div{display:flex;justify-content:center;gap:10px}
+.oc>div{display:flex;justify-content:center;gap:10px;flex:none}/* rows keep their height inside any flex/grid parent */
 .oc .pic{flex:1 1 0;min-width:0;height:100%}
 .oc .pic img{object-position:50% 50%;filter:none}
 .oc-up,.oc-low{height:var(--hu,170px)}
@@ -541,7 +541,7 @@ main>.chips{justify-content:center}
 .oc-shoe{height:var(--hs,70px)}
 .oc-acc{height:var(--ha,46px)}
 .oc.lg{--hu:190px;--hs:80px;--ha:50px;padding:22px 20px}
-.oc.sm{--hu:76px;--hs:32px;--ha:22px;padding:10px;gap:6px;border-radius:16px;box-shadow:none}
+.oc.mini{--hu:76px;--hs:32px;--ha:22px;padding:10px;gap:6px;border-radius:16px;box-shadow:none}
 .t-main{overflow:hidden;padding:6px 0 10px}
 .ocar{position:relative;height:640px;perspective:1300px;max-width:1100px;margin:0 auto}
 .ocar-it{position:absolute;left:50%;top:10px;width:300px;transition:transform .6s var(--ease),opacity .4s;cursor:pointer}
@@ -599,6 +599,12 @@ main>.chips{justify-content:center}
 .lb-it img{width:100%;height:100%;object-fit:cover;display:block}
 .sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
 @media (max-width:760px){.fit{grid-template-columns:1fr}.lb-grid{grid-template-columns:repeat(2,1fr);gap:10px}.lb-f{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px;scrollbar-width:none}.lb-f::-webkit-scrollbar{display:none}.tabs a{padding:8px 3px;font-size:10px}}
+
+.lb-own{display:grid;gap:8px;align-content:start;text-align:center;cursor:pointer;transition:transform .25s var(--ease)}
+.lb-own:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:16px}
+.lb-own:hover{transform:translateY(-3px)}
+.lb-own .oc{--hu:96px;--hs:40px;--ha:26px} /* 'mini', not 'sm': .sm is the small-button class */
+.lb-own span{font-size:12px;color:var(--mute);letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -947,7 +953,7 @@ function ticker(){
   $('#ticker').innerHTML=Array(16).fill(seq.map(s=>`<span>${esc(s)}</span><span>•</span>`).join('')).join('');
 }
 function setMode(m){S.prefs.mode=m;document.documentElement.dataset.theme=m==='f'?'blush':'noir';$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));sugIdx=0}
-$$('.seg button').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);save();render()});
+$$('.seg button').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);LB.cat='all';LB.color='all';LB.n=36;save();render()});
 
 // ================= outfit actions (shared) =================
 function wear(ids,iso=todayISO(),occ=S.prefs.occ){
@@ -1043,7 +1049,7 @@ function vPicker(){
 function pkSide(){
   const ids=pickIds(),ev=evalOutfit(ids,ctxNow());
   return `<div class="h3">Bộ đồ đang phối</div>${PK.target?`<p class="warn">Đang phối cho ${dayLabel(PK.target).toLowerCase()} · <button class="link" data-act="pnotarget">huỷ</button></p>`:''}
-  ${ids.length?outfitCard(ids,'sm'):'<p class="empty">Chưa chọn món nào. Vuốt qua từng món và bấm “Chọn”.</p>'}
+  ${ids.length?outfitCard(ids,'mini'):'<p class="empty">Chưa chọn món nào. Vuốt qua từng món và bấm “Chọn”.</p>'}
   <ul class="slots">${CATS.map(c=>{const v=c.k==='acc'?S.pick.acc.map(byId).filter(Boolean):[byId(S.pick[c.k])].filter(Boolean);
     return `<li><span>${c.n}</span><b>${v.length?v.map(i=>esc(i.name)).join(', '):'—'}</b>${v.length?`<button data-act="punpick" data-c="${c.k}" aria-label="Bỏ ${c.n}">×</button>`:'<button disabled></button>'}</li>`}).join('')}</ul>
   ${ids.length?`<div class="score"><b>${ev.score}</b><span>/ 100</span><i class="badge ${ev.cls}" style="margin-left:auto">${ev.label}</i></div>${meter(ev)}<ul class="reasons">${ev.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}
@@ -1197,7 +1203,7 @@ function vPlanner(){
     return `<div class="card dcard${daysAgo(d.date)===0?' today':''}">
       <div class="dhead"><div><b>${dayLabel(d.date)}</b><div class="note">${cn} · Mưa ${d.rain}%</div></div><div class="f"><em>${e}</em>${Math.round(d.tmin)}–${Math.round(d.tmax)}°C</div></div>
       <select class="in" data-chg="pocc" data-d="${d.date}" aria-label="Hoàn cảnh">${OCCS.map(o=>`<option${o===occ?' selected':''}>${o}</option>`).join('')}</select>
-      <div class="dslot${p?' full':''}">${p?`${outfitCard(p.items,'sm')}<div class="row" style="justify-content:space-between;margin-top:8px"><i class="badge ${ev.cls}">${ev.label} · ${ev.score}đ</i>${p.worn?'<span class="worn">Đã mặc</span>':''}</div>`:'<p class="empty" style="text-align:center">Chưa có bộ nào</p>'}</div>
+      <div class="dslot${p?' full':''}">${p?`${outfitCard(p.items,'mini')}<div class="row" style="justify-content:space-between;margin-top:8px"><i class="badge ${ev.cls}">${ev.label} · ${ev.score}đ</i>${p.worn?'<span class="worn">Đã mặc</span>':''}</div>`:'<p class="empty" style="text-align:center">Chưa có bộ nào</p>'}</div>
       <div class="row"><button class="ghost sm" data-act="dauto" data-d="${d.date}">Tự gợi ý</button><button class="ghost sm" data-act="dsaved" data-d="${d.date}">Từ đã lưu</button><button class="ghost sm" data-act="dedit" data-d="${d.date}">Phối tay</button>
       ${p?`<button class="link" data-act="dclear" data-d="${d.date}">Xoá</button>${past&&!p.worn?`<button class="solid sm" data-act="dworn" data-d="${d.date}">Đã mặc</button>`:''}`:''}</div>
     </div>`}).join('')}</div>`;
@@ -1208,7 +1214,7 @@ A.dauto=b=>{const d=b.dataset.d,occ=S.plan[d]?.occ||S.prefs.occ;const used=Objec
 A.dsaved=b=>{const d=b.dataset.d;
   if(!S.outfits.length){toast('Chưa có bộ đồ yêu thích nào. Hãy lưu một bộ trước.');return}
   openModal(`<h2 class="h2">Chọn bộ cho ${dayLabel(d).toLowerCase()}</h2><div class="plist">${S.outfits.map(o=>{const ev=evalOutfit(o.items,ctxDay(d,o.occ));
-    return `<button data-o="${o.id}">${outfitCard(o.items,'sm')}<span><b>${esc(o.name)}</b><br><span class="note">${esc(o.occ)} · </span><i class="badge ${ev.cls}">${ev.label} · ${ev.score}đ</i></span></button>`}).join('')}</div>`,
+    return `<button data-o="${o.id}">${outfitCard(o.items,'mini')}<span><b>${esc(o.name)}</b><br><span class="note">${esc(o.occ)} · </span><i class="badge ${ev.cls}">${ev.label} · ${ev.score}đ</i></span></button>`}).join('')}</div>`,
   m=>$$('[data-o]',m).forEach(x=>x.onclick=()=>{const o=S.outfits.find(o=>o.id===x.dataset.o);S.plan[d]={items:[...o.items],occ:S.plan[d]?.occ||o.occ,worn:false};save();closeModal();render()}))};
 A.dedit=b=>{const d=b.dataset.d;PK.target=d;loadPick(S.plan[d]?.items||[]);location.hash='#picker'};
 A.dclear=b=>{S.plan[b.dataset.d].items=[];S.plan[b.dataset.d].worn=false;save();render()};
@@ -1219,7 +1225,7 @@ function vSaved(){
   const c=ctxNow();
   return `<h2 class="h2">Bộ đồ yêu thích <small>${S.outfits.length}</small></h2>
   <div class="ogrid">${S.outfits.length?S.outfits.map(o=>{const ev=evalOutfit(o.items,{...c,occ:o.occ});
-    return `<div class="card ocard">${outfitCard(o.items,'sm')}<input class="in" value="${esc(o.name)}" data-chg="oname" data-o="${o.id}" aria-label="Tên bộ đồ" maxlength="50">
+    return `<div class="card ocard">${outfitCard(o.items,'mini')}<input class="in" value="${esc(o.name)}" data-chg="oname" data-o="${o.id}" aria-label="Tên bộ đồ" maxlength="50">
     <div class="row" style="justify-content:space-between"><span class="note">${esc(o.occ)} · hôm nay</span><i class="badge ${ev.cls}">${ev.label} · ${ev.score}đ</i></div>
     <div class="row" style="margin-top:12px"><button class="solid sm" data-act="otry" data-o="${o.id}">Thử đồ</button><button class="ghost sm" data-act="owear" data-o="${o.id}">Mặc hôm nay</button><button class="ghost sm" data-act="ouse" data-o="${o.id}">Dùng lại</button><button class="ghost sm" data-act="osched" data-o="${o.id}">Lên lịch</button><button class="link" data-act="odel" data-o="${o.id}">Xoá</button></div></div>`}).join('')
     :'<p class="empty">Chưa lưu bộ nào. Bấm Lưu ở trang Hôm nay hoặc Chọn đồ.</p>'}</div>
@@ -1408,13 +1414,45 @@ async function loadAtlas(){
   const r=await fetch(ATLAS+'data/costumes.json');if(!r.ok)throw new Error(r.status);const d=await r.json();
   ATL={items:d.costumes.filter(c=>!LB_HIDE.has(c.cat)&&!['inner','swim'].includes(c.group))};
 }
+// the atlas only has women's outfits, so the men's lookbook is composed from the men's wardrobe,
+// one batch of suggestions per season (typical felt temperature) and occasion
+const LB_FEELS={spring:22,summer:32,autumn:19,winter:9,party:24};
+let MLB=null,MLB_KEY='';
+function nearestColor(hex){const h=parseInt(hex.slice(1),16),r=h>>16&255,g=h>>8&255,b=h&255;let best='black',bd=1e9;
+  for(const [k,[,c]] of Object.entries(LB_COLOR)){const v=parseInt(c.slice(1),16),d=(r-(v>>16&255))**2+(g-(v>>8&255))**2+(b-(v&255))**2;if(d<bd){bd=d;best=k}}return best}
+function maleLooks(){
+  const key=S.items.length+'|'+S.items.filter(i=>i.g!=='f').map(i=>i.id).join(',').length;
+  if(MLB&&MLB_KEY===key)return MLB;
+  const seen=new Set(),out=[];
+  for(const [cat,feels] of Object.entries(LB_FEELS))for(const occ of (cat==='party'?['Tiệc tối','Hẹn hò']:OCCS)){
+    for(const o of suggest({feels,rain:false,wind:5,uv:3,sun:false,occ,styles:[]},3,7)){
+      const k=keyOf(o.ids);if(seen.has(k))continue;seen.add(k);
+      const lead=o.its.find(i=>i.cat==='outer')||o.its.find(i=>i.cat==='top')||o.its[0];
+      out.push({id:'m'+out.length,ids:o.ids,cat,occ,color:nearestColor(lead.color)});
+    }
+  }
+  MLB=out;MLB_KEY=key;return out;
+}
+function vLookbookMale(){
+  const all=maleLooks(),list=all.filter(c=>(LB.cat==='all'||c.cat===LB.cat)&&(LB.color==='all'||c.color===LB.color));
+  const colors=[...new Set(all.map(c=>c.color))];
+  return `<h2 class="h2">Kho phối đồ nam <small>${list.length} bộ</small></h2>
+  <p class="sub">Những bộ phối sẵn từ tủ đồ nam theo mùa và hoàn cảnh. Bấm vào một bộ để thử.</p>
+  <div class="chips lb-f"><button class="chip${LB.cat==='all'?' on':''}" data-act="lbcat" data-v="all">Tất cả</button>${Object.entries(LB_SEASON).map(([k,n])=>`<button class="chip${LB.cat===k?' on':''}" data-act="lbcat" data-v="${k}">${n}</button>`).join('')}</div>
+  <div class="chips lb-f"><button class="chip${LB.color==='all'?' on':''}" data-act="lbcol" data-v="all">Mọi màu</button>${colors.map(k=>`<button class="chip${LB.color===k?' on':''}" data-act="lbcol" data-v="${k}"><i class="sw" style="background:${LB_COLOR[k][1]}"></i>${LB_COLOR[k][0]}</button>`).join('')}</div>
+  ${list.length?`<div class="lb-grid">${list.slice(0,LB.n).map(c=>`<div class="lb-own" role="button" tabindex="0" data-act="lbown" data-id="${c.id}" aria-label="Bộ ${LB_SEASON[c.cat]} · ${esc(c.occ)}">${outfitCard(c.ids,'mini')}<span>${LB_SEASON[c.cat]} · ${esc(c.occ)}</span></div>`).join('')}</div>`
+    :'<p class="empty" style="text-align:center">Chưa có bộ nào khớp bộ lọc.</p>'}
+  ${list.length>LB.n?`<div style="text-align:center;margin-top:26px"><button class="ghost" data-act="lbmore">Xem thêm</button></div>`:''}`;
+}
+A.lbown=b=>{const c=(MLB||[]).find(x=>x.id===b.dataset.id);if(c)tryOn(c.ids)};
 function vLookbook(){
+  if(S.prefs.mode==='m')return vLookbookMale();
   if(!ATL){loadAtlas().catch(()=>{ATL={err:true}}).then(()=>{if(cur==='lookbook')render(true)});return '<p class="empty" style="text-align:center;padding:80px 0">Đang tải kho trang phục…</p>'}
   if(ATL.err)return '<p class="empty" style="text-align:center;padding:80px 0">Không tải được kho trang phục. Kiểm tra kết nối mạng rồi thử lại.</p>';
   const list=ATL.items.filter(c=>(LB.cat==='all'||c.cat===LB.cat)&&(LB.color==='all'||c.color===LB.color));
   const colors=[...new Set(ATL.items.map(c=>c.color))].filter(c=>LB_COLOR[c]);
-  return `<h2 class="h2">Kho phối đồ <small>${list.length} bộ</small></h2>
-  <p class="sub">Những bộ trang phục phối sẵn theo mùa. Bấm vào một bộ để xem nhân vật mặc bộ đó.${S.prefs.mode==='m'?' Kho hiện chỉ có trang phục nữ.':''}</p>
+  return `<h2 class="h2">Kho phối đồ nữ <small>${list.length} bộ</small></h2>
+  <p class="sub">Những bộ trang phục phối sẵn theo mùa. Bấm vào một bộ để xem lớn.</p>
   <div class="chips lb-f"><button class="chip${LB.cat==='all'?' on':''}" data-act="lbcat" data-v="all">Tất cả</button>${Object.entries(LB_SEASON).map(([k,n])=>`<button class="chip${LB.cat===k?' on':''}" data-act="lbcat" data-v="${k}">${n}</button>`).join('')}</div>
   <div class="chips lb-f"><button class="chip${LB.color==='all'?' on':''}" data-act="lbcol" data-v="all">Mọi màu</button>${colors.map(k=>`<button class="chip${LB.color===k?' on':''}" data-act="lbcol" data-v="${k}"><i class="sw" style="background:${LB_COLOR[k][1]}"></i>${LB_COLOR[k][0]}</button>`).join('')}</div>
   <div class="lb-grid">${list.slice(0,LB.n).map(c=>`<button class="lb-it" data-act="lbopen" data-id="${esc(c.id)}" aria-label="Bộ ${LB_SEASON[c.cat]||''} màu ${LB_COLOR[c.color]?.[0]||c.color}"><img src="${ATLAS+c.thumb}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></button>`).join('')}</div>
@@ -1440,7 +1478,7 @@ function render(fresh=false){view.innerHTML=VIEWS[cur]();if(cur==='picker')bindL
 function route(){const v=location.hash.slice(1);cur=VIEWS[v]?v:'today';$$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur));scrollTo(0,0);render(true)}
 addEventListener('hashchange',route);
 view.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;if(b.dataset.act==='wfav')e.stopPropagation();A[b.dataset.act]?.(b,e)});
-view.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.wcard'))A.wedit(e.target)});
+view.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.wcard'))A.wedit(e.target);if(e.key==='Enter'&&e.target.matches('.lb-own'))A.lbown(e.target)});
 view.addEventListener('submit',e=>{if(e.target.id==='locf'){e.preventDefault();const q=e.target.q.value.trim();if(q)findCity(q)}
   if(e.target.id==='joinf'){e.preventDefault();const f=e.target,m=$('#jmsg'),acts=$$('input[name=act]:checked',f).map(i=>i.value);
     const err=!f.name.value.trim()?'Vui lòng nhập họ tên.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())?'Email chưa hợp lệ.'
