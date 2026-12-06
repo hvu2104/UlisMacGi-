@@ -583,8 +583,7 @@ main>.chips{justify-content:center}
 /* ===== try-on + lookbook ===== */
 .modal:has(.fit){width:min(900px,94vw)}
 .fit{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:30px;margin-top:16px;align-items:start}
-.fit-stage{position:relative;aspect-ratio:3/4;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.fit-stage .fig{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.85}
+.fit-stage{position:relative;aspect-ratio:3/4;background:#e9e7e3;border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .fit-stage .lay{position:absolute;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.16))}
 .fit-stage.atl{background:#e6e5e3}
 .fit-stage.atl img{width:100%;height:100%;object-fit:cover}
@@ -1383,8 +1382,6 @@ function revealSetup(fresh){
 
 // ================= try-on: put an outfit on a figure =================
 const ATLAS='https://hruiccc.github.io/RuiC-PoseAtlas/';
-const FIG_F=ATLAS+'img/full_single_P022_front.png'; // pose P022 (front, arms down), 900x1200
-const FIG_M=`<svg class="fig" viewBox="0 0 900 1200" aria-hidden="true"><g fill="#fff" stroke="#2b2b2b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="450" cy="98" rx="60" ry="76"/><path d="M420 168v44h60v-44"/><path d="M296 236Q450 204 604 236L590 420Q578 500 566 562H334Q322 500 310 420Z"/><path d="M300 240Q252 256 246 340L226 598H262L286 346Q292 304 314 292Z"/><path d="M600 240Q648 256 654 340L674 598H638L614 346Q608 304 586 292Z"/><ellipse cx="244" cy="626" rx="24" ry="32"/><ellipse cx="656" cy="626" rx="24" ry="32"/><path d="M336 560L326 768L334 1012H380L400 772L446 578Z"/><path d="M564 560L574 768L566 1012H520L500 772L454 578Z"/><circle cx="358" cy="770" r="26"/><circle cx="542" cy="770" r="26"/><path d="M322 1010H386L392 1118Q350 1140 296 1124Z"/><path d="M578 1010H514L508 1118Q550 1140 604 1124Z"/><path d="M450 236V560M380 420H520" stroke="#bbb" stroke-width="3" fill="none"/></g></svg>`;
 // boxes in % of the 3:4 stage [left, top, width, height], matched to the figure's shoulders, hips, knees and feet
 const FIT={top:[21,16.5,58,34],outer:[18,15,64,52],dress:[22,15.5,56,68],bottom:[27,33.5,46,60],shoes:[25,82.5,50,16]};
 const ACC_FIT=[[/^(mũ|tai nghe)/i,[35,0.5,30,15],'50% 100%'],[/^kính/i,[39,8,22,7],'50% 50%'],[/^khăn/i,[35,13.5,30,24],'50% 0%'],[/^vòng/i,[64,45,12,8],'50% 50%']];
@@ -1395,11 +1392,10 @@ function tryOn(ids){
   const acc=g('acc').map(it=>{const m=ACC_FIT.find(([re])=>re.test(it.name));return m?lay(it,m[1],m[2]):lay(it,[62,36,26,22],'50% 50%')});
   const layers=[...g('bottom').slice(0,1).map(i=>lay(i,FIT.bottom)),...g('shoes').slice(0,1).map(i=>lay(i,FIT.shoes,'50% 100%')),
     ...g('dress').slice(0,1).map(i=>lay(i,FIT.dress)),...g('top').slice(0,1).map(i=>lay(i,FIT.top)),...g('outer').slice(0,1).map(i=>lay(i,FIT.outer)),...acc].join('');
-  const male=S.prefs.mode==='m';
   openModal(`<h2 class="h2">Thử đồ</h2><div class="fit">
-    <div class="fit-stage">${male?FIG_M:`<img class="fig" src="${FIG_F}" alt="" referrerpolicy="no-referrer">`}${layers}</div>
+    <div class="fit-stage">${layers}</div>
     <div class="fit-side"><div class="h3">Bộ đồ đang thử</div><ul>${order(ids).map(i=>`<li><span>${CATN[i.cat]}</span><b>${esc(i.name)}</b></li>`).join('')}</ul>
-    <p class="note" style="margin-top:16px">Hình người: ${male?'ma-nơ-canh nam vẽ theo cùng tỉ lệ':'dáng P022 từ <a href="https://github.com/HRuiCcc/RuiC-PoseAtlas" target="_blank" rel="noopener">RuiC-PoseAtlas</a>'}. Quần áo được đặt theo vị trí vai, hông và bàn chân nên chỉ mang tính minh hoạ.</p></div></div>`);
+    <p class="note" style="margin-top:16px">Các món được xếp theo dáng người vô hình (vai, hông, bàn chân), giống ảnh ma-nơ-canh trong Kho phối.</p></div></div>`);
 }
 
 // ================= lookbook: outfits from RuiC-PoseAtlas, loaded from the author's site =================
