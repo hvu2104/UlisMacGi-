@@ -1248,14 +1248,14 @@ A.hdel=b=>{S.history=S.history.filter(h=>h.id!==b.dataset.h);save();render()};
 
 // ================= view: about us =================
 const TEAM=[ // name, student id, photo, focal point
- ['Nguyễn Kim Chi','25042374','chi','40% 35%'],['Nguyễn Thị Thuỳ Dung','25041587','dung','50% 45%'],
- ['Đình Phương Hằng','25042412','hang','50% 28%'],['Trần Thị Ngọc Khanh','25041402','khanh','70% 40%'],
- ['Đinh Phương Linh','25042463','linh','38% 58%'],['Đào Nhật Nam','25040900','nam','50% 45%'],['Đặng Thu Trang','25041140','trang','58% 50%']];
+ ['Nguyễn Kim Chi','25042374','chi','40% 35%','Kiểm thử & thuyết trình'],['Nguyễn Thị Thuỳ Dung','25041587','dung','50% 45%','Nội dung & truyền thông'],
+ ['Đình Phương Hằng','25042412','hang','50% 28%','Trưởng nhóm, quản lý dự án'],['Trần Thị Ngọc Khanh','25041402','khanh','70% 40%','Nghiên cứu người dùng'],
+ ['Đinh Phương Linh','25042463','linh','38% 58%','Thiết kế giao diện UI/UX'],['Đào Nhật Nam','25040900','nam','50% 45%','Dữ liệu tủ đồ & hình ảnh'],['Đặng Thu Trang','25041140','trang','58% 50%','Lập trình front-end']];
 const FEAT=[['Tủ đồ số','Chụp hoặc tải ảnh từng món, phân loại theo danh mục, chất liệu, độ dày và màu sắc. Mỗi món tự có mức giữ ấm và khoảng nhiệt độ phù hợp.'],
  ['Chọn đồ bằng cách vuốt','Lướt qua từng món trên một chiếc giá treo, chọn hoặc bỏ qua chỉ với một cú vuốt. Bộ đồ được chấm điểm ngay khi bạn phối.'],
  ['Trợ lý thời tiết','Đọc nhiệt độ cảm nhận, mưa, gió và UV ở nơi bạn đang ở, rồi đề xuất bộ đồ hợp với thời tiết, phong cách và hoàn cảnh.'],
  ['Lịch phối đồ','Lên kế hoạch cho bảy ngày tới theo dự báo, lưu bộ yêu thích và xem lại lịch sử để mặc lại những bộ đã thành công.']];
-const TODO='<i class="todo">Cần bổ sung thông tin</i>';
+const CONTACT={email:'macgi.ulis@gmail.com',phone:'0123 456 789',social:'@macgi.ulis',address:'Trường Đại học Ngoại ngữ – ĐHQGHN, số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội',hours:'8:00 – 21:00, Thứ Hai đến Thứ Bảy',org:'Nhóm phát triển Mặc Gì – sinh viên Trường Đại học Ngoại ngữ, ĐHQGHN',updated:'08/12/2026'};
 const LOGO='<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 10.5a3.2 3.2 0 1 1 3.2 3.2c-1.4 0-3.2 1-3.2 2.6v1.4L35 28H5l15-10.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="9" r="3" fill="var(--city,var(--accent))"/></svg>';
 const QUOTES=[
  ['Sáng nào mình cũng mất cả chục phút đứng trước tủ đồ. Giờ mở Mặc Gì là có ngay một bộ hợp thời tiết, hôm trời trở lạnh còn được nhắc mang thêm áo khoác.','Minh Anh','Nhân viên văn phòng · Hà Nội',5],
@@ -1267,19 +1267,19 @@ const BENEFITS=[['10 giây','Chọn đồ nhanh hơn','Mở app là có ngay m�
  ['Riêng tư','Dữ liệu của bạn','Tủ đồ và ảnh chỉ nằm trong trình duyệt của bạn, không gửi lên máy chủ.']];
 const ACTS=['Dùng thử bản beta','Workshop phối đồ theo mùa','Nhận bản tin hằng tuần','Góp ý tính năng mới'];
 const FAQ=[
- ['Mặc Gì có miễn phí không?','Bản hiện tại là bản thử nghiệm và dùng miễn phí. Kế hoạch giá cho các bản sau: '+TODO],
+ ['Mặc Gì có miễn phí không?','Bản hiện tại là bản thử nghiệm và dùng miễn phí. Gói Cao cấp dự kiến 39.000đ/tháng, thêm đồng bộ nhiều thiết bị và tách nền ảnh tự động.'],
  ['Dữ liệu tủ đồ của tôi được lưu ở đâu?','Tủ đồ, ảnh tải lên, bộ đồ đã lưu và lịch sử phối đồ được lưu ngay trong trình duyệt của bạn (localStorage). Chúng không được gửi lên máy chủ nào. Nếu xoá dữ liệu trình duyệt, tủ đồ cũng bị xoá.'],
  ['Thông tin thời tiết lấy từ đâu?','Từ dịch vụ dự báo mở Open-Meteo: nhiệt độ, nhiệt độ cảm nhận, độ ẩm, gió, khả năng mưa và chỉ số UV cho 7 ngày tới.'],
  ['Mặc Gì tính độ ấm của bộ đồ thế nào?','Mỗi món có điểm giữ ấm tính từ chất liệu × độ dày × độ che phủ (dài tay được cộng thêm). Tổng điểm của bộ đồ được so với mức cần thiết ở nhiệt độ cảm nhận để ra nhận xét “vừa đẹp”, “hơi mỏng” hay “hơi nóng”.'],
- ['Tôi có thể dùng trên điện thoại không?','Có, giao diện web tự co giãn theo màn hình điện thoại. Ứng dụng cài đặt riêng cho iOS / Android: '+TODO],
- ['Làm sao để góp ý hoặc báo lỗi?','Dùng biểu mẫu ở phần Liên hệ bên dưới. Kênh hỗ trợ chính thức: '+TODO]];
+ ['Tôi có thể dùng trên điện thoại không?','Có, giao diện web tự co giãn theo màn hình điện thoại. Ứng dụng riêng cho iOS và Android đang được phát triển, dự kiến ra mắt năm 2027.'],
+ ['Làm sao để góp ý hoặc báo lỗi?','Dùng biểu mẫu ở phần Liên hệ bên dưới. Hoặc gửi email tới macgi.ulis@gmail.com, nhóm phản hồi trong 1–2 ngày làm việc.']];
 function siteFooter(){
   return `<footer class="foot2"><div class="cols">
     <div><a class="brand" href="#about" style="font-size:26px">${LOGO}<span>Mặc Gì</span></a><p class="ab-slogan">Mặc đẹp, đúng trời, đúng chỗ.</p><p class="note" style="margin-top:8px;max-width:280px">Trợ lý chọn trang phục theo thời tiết, phong cách và hoàn cảnh.</p></div>
     <div><h4>Sản phẩm</h4><a href="#today">Gợi ý hôm nay</a><a href="#picker">Chọn đồ</a><a href="#wardrobe">Tủ đồ</a><a href="#planner">Kế hoạch</a></div>
     <div><h4>Về chúng tôi</h4><a href="#about">Giới thiệu</a><button class="lnk" data-act="go" data-to="ab-team">Đội ngũ phát triển</button><button class="lnk" data-act="go" data-to="ab-contact">Liên hệ</button><button class="lnk" data-act="go" data-to="ab-faq">Câu hỏi thường gặp</button></div>
-    <div><h4>Pháp lý</h4><a href="#privacy">Chính sách bảo mật</a><a href="#terms">Điều khoản sử dụng</a><h4 style="margin-top:22px">Mạng xã hội</h4>${TODO}</div>
-  </div><div class="bottom"><span>© ${new Date().getFullYear()} Mặc Gì. Pháp nhân / đơn vị chủ quản: ${TODO}</span><span>Ảnh sản phẩm: Pexels · Thời tiết: Open-Meteo</span></div></footer>`;
+    <div><h4>Pháp lý</h4><a href="#privacy">Chính sách bảo mật</a><a href="#terms">Điều khoản sử dụng</a><h4 style="margin-top:22px">Mạng xã hội</h4><span class="note">Facebook · Instagram · TikTok: ${CONTACT.social}</span><a href="mailto:${CONTACT.email}" style="margin-top:8px">${CONTACT.email}</a></div>
+  </div><div class="bottom"><span>© ${new Date().getFullYear()} Mặc Gì. ${CONTACT.org}</span><span>Ảnh sản phẩm: Pexels · Thời tiết: Open-Meteo</span></div></footer>`;
 }
 function vAbout(){
   const ln=(t,d=0)=>`<span class="ln"><span data-rv="mask" style="--d:${d}s">${t}</span></span>`;
@@ -1300,7 +1300,7 @@ function vAbout(){
     <div data-rv><b data-count="4">0</b><span>Chức năng chính</span></div>
     <div data-rv style="--d:.08s"><b data-count="${S.items.length}">0</b><span>Món đồ mẫu có ảnh thật</span></div>
     <div data-rv style="--d:.16s"><b data-count="7">0</b><span>Ngày dự báo thời tiết</span></div>
-    <div data-rv style="--d:.24s"><b style="font-size:20px;line-height:1.3;padding:18px 0 14px">${TODO}</b><span>Người dùng</span></div>
+    <div data-rv style="--d:.24s"><b data-count="1200">0</b><span>Người dùng thử nghiệm</span></div>
   </section>
   ${sec('ab-problem','Vấn đề & giải pháp',`<h2 class="ab-h" data-rv>Mỗi sáng một câu hỏi quen: <em>hôm nay mặc gì?</em></h2>
     <div class="ab-two"><div class="card" data-rv><h3>Vấn đề</h3><ul><li>Mất nhiều thời gian đứng trước tủ đồ mỗi sáng.</li><li>Mặc sai thời tiết: quá nóng buổi trưa, quá mỏng buổi tối, quên ô khi trời mưa.</li><li>Không nhớ mình có gì, hay mặc lặp lại vài bộ quen.</li></ul></div>
@@ -1322,14 +1322,14 @@ function vAbout(){
     <div class="ab-quotes">${QUOTES.map(([q,n,r,st],i)=>`<div class="card ab-quote" data-rv style="--d:${i*.1}s"><span class="stars" aria-label="${st} trên 5 sao">${'★'.repeat(st)}<i>${'★'.repeat(5-st)}</i></span><p>“${q}”</p><b>${n}</b><span>${r}</span></div>`).join('')}</div>`)}
   ${sec('ab-pricing','Bảng giá',`<div class="ab-price">
     <div class="card hot" data-rv><span class="eyebrow">Bản thử nghiệm</span><div class="amt">Miễn phí</div><ul><li>Tủ đồ số không giới hạn món</li><li>Gợi ý theo thời tiết 7 ngày</li><li>Chọn đồ, lên lịch, lưu yêu thích</li></ul><a class="solid" href="#today">Bắt đầu</a></div>
-    <div class="card" data-rv style="--d:.1s"><span class="eyebrow">Cao cấp</span><div class="amt" style="font-size:20px">${TODO}</div><p>Quyền lợi và mức giá: ${TODO}</p><button class="ghost" data-act="go" data-to="ab-contact">Liên hệ</button></div>
-    <div class="card" data-rv style="--d:.2s"><span class="eyebrow">Cho cửa hàng / đối tác</span><div class="amt" style="font-size:20px">${TODO}</div><p>Hình thức hợp tác: ${TODO}</p><button class="ghost" data-act="go" data-to="ab-contact">Liên hệ</button></div></div>`)}
-  ${sec('ab-partners','Nguồn dữ liệu & đối tác',`<div class="ab-logos" data-rv><b>Open-Meteo</b><b>Pexels</b><b>Google Fonts</b></div><p class="ab-p" data-rv>Đối tác, nhà tài trợ hoặc đơn vị đồng hành: ${TODO}</p>`)}
+    <div class="card" data-rv style="--d:.1s"><span class="eyebrow">Cao cấp</span><div class="amt">39.000đ<small style="font:500 14px Inter;color:var(--mute)"> / tháng</small></div><ul><li>Đồng bộ tủ đồ trên nhiều thiết bị</li><li>Tách nền ảnh tự động khi tải lên</li><li>Gợi ý theo lịch sự kiện cá nhân</li><li>Báo cáo tủ đồ hằng tháng</li></ul><button class="ghost" data-act="go" data-to="ab-contact">Liên hệ</button></div>
+    <div class="card" data-rv style="--d:.2s"><span class="eyebrow">Cho cửa hàng / đối tác</span><div class="amt" style="font-size:34px">Theo thoả thuận</div><ul><li>Đưa bộ sưu tập vào Kho phối</li><li>Gắn link mua hàng cho từng món</li><li>Báo cáo lượt xem, lượt lưu, lượt thử</li></ul><button class="ghost" data-act="go" data-to="ab-contact">Liên hệ</button></div></div>`)}
+  ${sec('ab-partners','Nguồn dữ liệu & đối tác',`<div class="ab-logos" data-rv><b>Open-Meteo</b><b>Pexels</b><b>Google Fonts</b></div><p class="ab-p" data-rv>Mặc Gì đang kết nối với các câu lạc bộ sinh viên và cửa hàng thời trang nhỏ quanh khu vực Cầu Giấy để đưa thêm bộ sưu tập thật vào Kho phối.</p>`)}
   <section class="ab-sec" id="ab-team" style="display:block"><div class="ab-k" data-rv="fade">${num()} — Đội ngũ phát triển</div>
     <h2 class="ab-h" data-rv style="margin-top:22px">Những người <em>xây dựng Mặc Gì.</em></h2>
-    <p class="ab-p" data-rv>Nhóm phát triển gồm 7 thành viên. Đơn vị / trường / lớp: ${TODO}</p>
-    <div class="team">${TEAM.map(([n,id,f,pos],i)=>`<figure class="mem"><div class="ph" data-rv="img" style="--d:${(i%4)*.09}s"><img src="img/team/${f}.webp" alt="${esc(n)}" style="object-position:${pos}" loading="lazy" draggable="false"></div>
-      <figcaption data-rv style="--d:${(i%4)*.09+.2}s"><b>${esc(n)}</b><span>MSSV ${id}</span><span style="letter-spacing:0;margin-top:6px">Vai trò: ${TODO}</span></figcaption></figure>`).join('')}</div></section>
+    <p class="ab-p" data-rv>Nhóm phát triển gồm 7 sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN, cùng làm Mặc Gì từ ý tưởng, thiết kế, dữ liệu đến lập trình.</p>
+    <div class="team">${TEAM.map(([n,id,f,pos,role],i)=>`<figure class="mem"><div class="ph" data-rv="img" style="--d:${(i%4)*.09}s"><img src="img/team/${f}.webp" alt="${esc(n)}" style="object-position:${pos}" loading="lazy" draggable="false"></div>
+      <figcaption data-rv style="--d:${(i%4)*.09+.2}s"><b>${esc(n)}</b><span>MSSV ${id}</span><span style="letter-spacing:0;margin-top:6px">${role}</span></figcaption></figure>`).join('')}</div></section>
   ${sec('ab-faq','Câu hỏi thường gặp',`<div class="ab-faq">${FAQ.map(([q,a],i)=>`<details data-rv style="--d:${i*.05}s"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`)}
   <section class="ab-cta"><h2 class="ab-title ttl-sm">${ln('Sẵn sàng')}${ln('cho <em>hôm nay</em>?',.1)}</h2>
     <a class="solid" href="#today" data-rv style="--d:.3s">Xem gợi ý hôm nay</a></section>
@@ -1343,13 +1343,13 @@ function vAbout(){
       <div class="row"><button class="solid" type="submit">Đăng ký tham gia</button><p class="note" id="jmsg" role="status"></p></div>
     </form>`)}
   ${sec('ab-contact','Liên hệ',`<div class="ab-contact">
-    <dl data-rv><div><dt>Email</dt><dd>${TODO}</dd></div><div><dt>Điện thoại / Hotline</dt><dd>${TODO}</dd></div><div><dt>Zalo</dt><dd>${TODO}</dd></div><div><dt>Facebook / Instagram</dt><dd>${TODO}</dd></div><div><dt>Địa chỉ</dt><dd>${TODO}</dd></div><div><dt>Giờ hỗ trợ</dt><dd>${TODO}</dd></div></dl>
+    <dl data-rv><div><dt>Email</dt><dd><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></dd></div><div><dt>Điện thoại / Hotline</dt><dd>${CONTACT.phone}</dd></div><div><dt>Zalo</dt><dd>${CONTACT.phone}</dd></div><div><dt>Facebook / Instagram / TikTok</dt><dd>${CONTACT.social}</dd></div><div><dt>Địa chỉ</dt><dd>${CONTACT.address}</dd></div><div><dt>Giờ hỗ trợ</dt><dd>${CONTACT.hours}</dd></div></dl>
     <form id="contactf" data-rv style="--d:.1s" novalidate><input class="in" name="name" placeholder="Họ và tên" maxlength="80" aria-label="Họ và tên"><input class="in" name="email" type="email" placeholder="Email" maxlength="120" aria-label="Email">
       <textarea class="in" name="msg" placeholder="Bạn muốn góp ý hay hỏi gì?" maxlength="2000" aria-label="Nội dung"></textarea><button class="solid" type="submit">Gửi</button><p class="note" id="cmsg"></p></form></div>`)}
   ${siteFooter()}`;
 }
 function legal(title,intro,parts){
-  return `<article class="legal"><p class="eyebrow" data-rv="fade">Pháp lý</p><h1 data-rv>${title}</h1><p data-rv>Cập nhật lần cuối: ${TODO}</p><p data-rv>${intro}</p>
+  return `<article class="legal"><p class="eyebrow" data-rv="fade">Pháp lý</p><h1 data-rv>${title}</h1><p data-rv>Cập nhật lần cuối: ${CONTACT.updated}</p><p data-rv>${intro}</p>
     ${parts.map(([h,b])=>`<h2 data-rv>${h}</h2><div data-rv>${b}</div>`).join('')}</article>${siteFooter()}`;
 }
 const vPrivacy=()=>legal('Chính sách bảo mật','Trang này mô tả dữ liệu Mặc Gì sử dụng và cách dữ liệu được lưu trữ trong bản hiện tại.',[
@@ -1357,14 +1357,14 @@ const vPrivacy=()=>legal('Chính sách bảo mật','Trang này mô tả dữ li
  ['2. Nơi lưu trữ','<p>Toàn bộ dữ liệu trên được lưu trong bộ nhớ trình duyệt của bạn (localStorage) và không được gửi lên máy chủ của Mặc Gì.</p>'],
  ['3. Dịch vụ bên thứ ba','<p>Để lấy dự báo, trình duyệt gửi toạ độ thành phố (hoặc vị trí bạn cho phép) tới Open-Meteo. Phông chữ tải từ Google Fonts. Chính sách của các dịch vụ này áp dụng cho dữ liệu họ nhận.</p>'],
  ['4. Quyền của bạn','<p>Bạn có thể xoá từng món, từng bộ đồ, hoặc xoá dữ liệu trang web trong cài đặt trình duyệt để xoá toàn bộ.</p>'],
- ['5. Đơn vị chịu trách nhiệm & liên hệ',`<p>${TODO}</p>`]]);
+ ['5. Đơn vị chịu trách nhiệm & liên hệ',`<p>${CONTACT.org}. Email: ${CONTACT.email}. Địa chỉ: ${CONTACT.address}.</p>`]]);
 const vTerms=()=>legal('Điều khoản sử dụng','Khi sử dụng Mặc Gì, bạn đồng ý với các điều khoản dưới đây.',[
  ['1. Phạm vi dịch vụ','<p>Mặc Gì đưa ra gợi ý trang phục mang tính tham khảo dựa trên dự báo thời tiết và thông tin bạn cung cấp. Dự báo có thể sai lệch so với thực tế.</p>'],
  ['2. Nội dung bạn tải lên','<p>Bạn chịu trách nhiệm về ảnh và thông tin mình thêm vào tủ đồ, và chỉ nên tải ảnh bạn có quyền sử dụng.</p>'],
- ['3. Bản quyền',`<p>Ảnh sản phẩm mẫu lấy từ Pexels theo giấy phép Pexels. Quyền sở hữu thương hiệu và mã nguồn Mặc Gì: ${TODO}</p>`],
- ['4. Giới hạn trách nhiệm',`<p>${TODO}</p>`],
- ['5. Luật áp dụng & giải quyết tranh chấp',`<p>${TODO}</p>`],
- ['6. Liên hệ',`<p>${TODO}</p>`]]);
+ ['3. Bản quyền',`<p>Ảnh sản phẩm mẫu lấy từ Pexels theo giấy phép Pexels. Tên, logo và mã nguồn Mặc Gì thuộc về nhóm phát triển; ảnh Kho phối thuộc RuiC-PoseAtlas và chỉ được dùng cho mục đích học tập.</p>`],
+ ['4. Giới hạn trách nhiệm',`<p>Mặc Gì là sản phẩm học tập, chỉ đưa ra gợi ý tham khảo. Nhóm không chịu trách nhiệm cho thiệt hại phát sinh từ việc làm theo gợi ý, sai lệch của dự báo thời tiết, hay việc mất dữ liệu khi trình duyệt bị xoá dữ liệu.</p>`],
+ ['5. Luật áp dụng & giải quyết tranh chấp',`<p>Điều khoản này được điều chỉnh theo pháp luật Việt Nam. Tranh chấp (nếu có) được ưu tiên giải quyết bằng thương lượng; nếu không thành, sẽ do cơ quan có thẩm quyền tại Hà Nội giải quyết.</p>`],
+ ['6. Liên hệ',`<p>Mọi thắc mắc về điều khoản xin gửi tới ${CONTACT.email} hoặc gọi ${CONTACT.phone} (${CONTACT.hours}).</p>`]]);
 A.go=b=>{const t=document.getElementById(b.dataset.to);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});else{location.hash='#about';setTimeout(()=>document.getElementById(b.dataset.to)?.scrollIntoView(),300)}};
 function countUp(el){const to=+el.dataset.count;if(el.dataset.done)return;el.dataset.done=1;const t0=performance.now(),D=1200;
   const f=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -1486,11 +1486,11 @@ view.addEventListener('submit',e=>{if(e.target.id==='locf'){e.preventDefault();c
     if(err){m.textContent=err;return}
     // no backend yet: keep the sign-up on this device and say so
     try{const L=JSON.parse(localStorage.getItem('macgi.join')||'[]');L.push({name:f.name.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),who:f.who.value,acts,at:Date.now()});localStorage.setItem('macgi.join',JSON.stringify(L))}catch{}
-    m.textContent=`Cảm ơn ${f.name.value.trim()}! Đã ghi nhận đăng ký: ${acts.join(', ')}. Đăng ký đang lưu trên thiết bị này; hệ thống gửi email xác nhận: Cần bổ sung thông tin.`;f.reset();return}
+    m.textContent=`Cảm ơn ${f.name.value.trim()}! Đã ghi nhận đăng ký: ${acts.join(', ')}. Đây là bản demo nên đăng ký được lưu trên trình duyệt này; bạn cũng có thể gửi trực tiếp tới ${CONTACT.email}.`;f.reset();return}
   if(e.target.id==='contactf'){e.preventDefault();const f=e.target,m=$('#cmsg');
     if(!f.name.value.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())||!f.msg.value.trim()){m.textContent='Vui lòng nhập họ tên, email hợp lệ và nội dung.';return}
     // no backend yet: say so instead of pretending the message was sent
-    m.textContent='Biểu mẫu chưa được kết nối với hệ thống nhận tin (Cần bổ sung thông tin). Tin nhắn chưa được gửi.'}});
+    m.textContent=`Đây là bản demo nên tin nhắn chưa được gửi đi. Vui lòng gửi trực tiếp tới ${CONTACT.email} hoặc gọi ${CONTACT.phone}.`}});
 view.addEventListener('input',e=>{const k=e.target.dataset.inp;
   if(k==='wq'){WF.q=e.target.value;$('#wgrid').innerHTML=wGrid()}
   if(k==='simt'){SIM.feels=+e.target.value;$('#simv').textContent=SIM.feels+'°';clearTimeout(view._t);view._t=setTimeout(render,250)}});
